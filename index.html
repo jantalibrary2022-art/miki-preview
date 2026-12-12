@@ -192,6 +192,8 @@ h1{font-weight:900;letter-spacing:0} h2{font-weight:800} h3{font-weight:800}
 .why{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:18px;font-weight:800;color:var(--navy)}.why li{display:flex;gap:12px;align-items:flex-start}.why li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange);flex:none;margin-top:8px}.why li:nth-child(1)::before{background:var(--green)}.why li:nth-child(2)::before{background:var(--yellow)}.why li:nth-child(4)::before{background:var(--navy)}
 .mini{list-style:none;counter-reset:m;margin:16px 0 0;padding:14px 16px;background:#fff;border-radius:18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:800;color:var(--navy)}.mini li{counter-increment:m;display:flex;align-items:center;gap:8px}.mini li::before{content:counter(m);width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}.mini li:nth-child(1)::before{background:#2E9E36}.mini li:nth-child(2)::before{background:#C99A00}.mini li:nth-child(3)::before{background:#F47A0C}
 .serve{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:8px 16px;border-radius:999px;background:#fff;font-size:15px;font-weight:800;color:var(--navy)}
+.rh{display:flex;align-items:center;gap:10px;font-size:21px!important}.rh .dot{width:14px;height:14px}.step3 .eg{font-size:14px;font-weight:800;color:var(--navy);margin-top:12px}
+.tile .rg{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--navy)}.tile small.pr{color:var(--navy);font-weight:800}
 footer{border-top:0;background:#E7E3D4;padding-top:28px}
 @media (max-width:600px){#home h1{font-size:23px}#home{padding-top:2px}.serve{font-size:12.5px;padding:6px 12px;margin-top:8px}.house{margin:12px -12px 0}.house svg{border-radius:26px}.picks{gap:6px;margin-top:14px;flex-wrap:nowrap}.pick{min-height:44px;padding:0 13px;font-size:14px;border-width:1.5px}.hint{font-size:13.5px;margin-top:10px}.three{font-size:13.5px;gap:8px 18px;margin-top:28px}.split h2{font-size:26px}.split p{font-size:16.5px}.how h2{font-size:24px}}
 @media (max-width:374px){.picks{flex-wrap:wrap}header .wrap{gap:4px;padding:0 12px}nav{gap:0}nav a{padding:12px 4px;font-size:12.5px}.logo svg{height:24px}#langBtn{padding:0 8px;font-size:12.5px;margin-left:2px}.wrap{padding:0 14px}}
@@ -269,6 +271,15 @@ footer{border-top:0;background:#E7E3D4;padding-top:28px}
       <div class="step3"><div class="n" style="background:#C99A00">2</div><h3>We visit and confirm the price</h3><p>Our local team measures the opening and gives you the final price.</p></div>
       <div class="step3"><div class="n" style="background:#F47A0C">3</div><h3>We make it and fit it</h3><p>Your screen is made to size and installed at your home.</p></div>
     </div>
+  </div></div>
+  <div class="band plain" style="padding-top:0"><div class="wrap how">
+    <h2>Choose from three ranges</h2>
+    <div class="steps3">
+      <div class="step3"><h3 class="rh"><i class="dot g"></i><span>Essential</span></h3><p>Affordable and removable, for budget, rental and DIY needs.</p><p class="eg">Velcro, magnetic, mesh rolls, DIY kits</p></div>
+      <div class="step3"><h3 class="rh"><i class="dot y"></i><span>Comfort</span></h3><p>Framed for everyday use, durable and easy to use.</p><p class="eg">Fixed-frame, hinged, sliding</p></div>
+      <div class="step3"><h3 class="rh"><i class="dot o"></i><span>Premium</span></h3><p>Retractable and specialised, space-saving and for larger openings.</p><p class="eg">Roller, pleated, SS 304, pet-resistant</p></div>
+    </div>
+    <p style="margin-top:20px"><a class="link" href="#screens" style="display:inline-flex;align-items:center">See all screens</a></p>
   </div></div>
   <div class="band" style="margin-top:0"><div class="wrap split rev">
     <div class="pic" id="picB"></div>
@@ -498,7 +509,7 @@ var BN={
 "Pick a window, door, balcony or ventilator, enter the size and see an estimate.":"জানালা, দরজা, বারান্দা বা ভেন্টিলেটর বেছে নিন, মাপ লিখুন, আনুমানিক দাম দেখুন।",
 "We visit and confirm the price":"আমরা এসে দাম নিশ্চিত করি","Our local team measures the opening and gives you the final price.":"আমাদের স্থানীয় টিম মাপ নিয়ে চূড়ান্ত দাম জানায়।",
 "We make it and fit it":"আমরা তৈরি করে লাগিয়ে দিই","Your screen is made to size and installed at your home.":"আপনার স্ক্রিন মাপ অনুযায়ী তৈরি হয়ে আপনার বাড়িতে লাগানো হয়।",
-"Why MIKI":"কেন MIKI","Mesh material":"জালের ধরন","Frame material":"ফ্রেমের ধরন","Fibreglass":"ফাইবারগ্লাস","Polyester":"পলিয়েস্টার","Aluminium":"অ্যালুমিনিয়াম","placeholder rates":"নমুনা দর","Now serving Kolkata, Medinipur and Durgapur":"আপাতত কলকাতা, মেদিনীপুর ও দুর্গাপুরে সার্ভিস চালু","See how it works":"কীভাবে কাজ হয় দেখুন","Estimate now":"এখন আনুমানিক দাম","A unique way to get a high-quality mosquito screen: plan it online, see the price, and have it fitted at home.":"উন্নত মানের মশারোধী স্ক্রিন পাওয়ার এক অনন্য উপায়: অনলাইনে প্ল্যান করুন, দাম দেখুন, আর বাড়িতে লাগিয়ে নিন।","Coils and sprays last one night. A screen is fitted once and works every day, with the windows open.":"কয়েল আর স্প্রে এক রাতের জন্য। স্ক্রিন একবার লাগালে রোজ কাজ করে, জানালা খোলা রেখেই।",
+"Why MIKI":"কেন MIKI","Choose from three ranges":"তিনটি রেঞ্জ থেকে বেছে নিন","Affordable and removable, for budget, rental and DIY needs.":"সাশ্রয়ী ও খুলে রাখা যায়, কম বাজেট, ভাড়াবাড়ি ও DIY-এর জন্য।","Framed for everyday use, durable and easy to use.":"ফ্রেম-সহ, রোজকার ব্যবহারের জন্য, টেকসই ও ব্যবহার করা সহজ।","Retractable and specialised, space-saving and for larger openings.":"গুটিয়ে রাখা যায় ও বিশেষ ধরনের, জায়গা বাঁচায় এবং বড় খোলা জায়গার জন্য।","Affordable, removable":"সাশ্রয়ী, খুলে রাখা যায়","Framed, everyday use":"ফ্রেম-সহ, রোজকার ব্যবহার","Retractable, for larger openings":"গুটিয়ে রাখা যায়, বড় জায়গার জন্য","Mesh material":"জালের ধরন","Frame material":"ফ্রেমের ধরন","Fibreglass":"ফাইবারগ্লাস","Polyester":"পলিয়েস্টার","Aluminium":"অ্যালুমিনিয়াম","placeholder rates":"নমুনা দর","Now serving Kolkata, Medinipur and Durgapur":"আপাতত কলকাতা, মেদিনীপুর ও দুর্গাপুরে সার্ভিস চালু","See how it works":"কীভাবে কাজ হয় দেখুন","Estimate now":"এখন আনুমানিক দাম","A unique way to get a high-quality mosquito screen: plan it online, see the price, and have it fitted at home.":"উন্নত মানের মশারোধী স্ক্রিন পাওয়ার এক অনন্য উপায়: অনলাইনে প্ল্যান করুন, দাম দেখুন, আর বাড়িতে লাগিয়ে নিন।","Coils and sprays last one night. A screen is fitted once and works every day, with the windows open.":"কয়েল আর স্প্রে এক রাতের জন্য। স্ক্রিন একবার লাগালে রোজ কাজ করে, জানালা খোলা রেখেই।",
 "See your price online before anyone visits":"কেউ আসার আগেই অনলাইনে দাম দেখে নিন","Made to the size of your opening":"আপনার জানালা-দরজার মাপ অনুযায়ী তৈরি","Measured and fitted by our local team":"আমাদের স্থানীয় টিম মাপ নেয় ও লাগিয়ে দেয়","Book with your phone number, and track the order to your door":"ফোন নম্বর দিয়ে বুক করুন, আর অর্ডার বাড়ি পৌঁছানো পর্যন্ত ট্র্যাক করুন",
 "Replay intro animation":"ইন্ট্রো অ্যানিমেশন আবার দেখুন","Skip intro":"ইন্ট্রো বাদ দিন","drawing is illustrative":"ছবিটি শুধু বোঝানোর জন্য"
 };
@@ -746,6 +757,7 @@ function suited(){return P.filter(function(p){return p.apps.indexOf(S.open)>-1;}
 function top3(){var l=suited(),out=[];Object.keys(RANGES).forEach(function(r){var c=l.filter(function(p){return p.r===r&&p.t!=='roll';});var m=c.filter(function(p){return p.launch===1;})[0]||c[0];if(m)out.push(m);});return out;}
 function defProd(){var t=top3();return (t.filter(function(p){return p.r==='com';})[0]||t[0]||suited()[0]).id;}
 function dims(){var w=parseFloat($('bw').value),h=parseFloat($('bh').value),q=parseInt($('bq').value,10),u=$('bu').value;var ok=w>0&&h>0&&q>0;return {w:w,h:h,q:q||1,u:u,ok:ok,area:ok?toFt(w,u)*toFt(h,u):0};}
+var RLINE={ess:'Affordable, removable',com:'Framed, everyday use',pre:'Retractable, for larger openings'};
 function matOpts(p){if(p.k==='ss304')return ['SS 304'];if(p.k==='pet')return ['Pet-resistant'];if(p.k==='hinged'||p.k==='sliding')return ['Fibreglass','Polyester','SS 304'];return ['Fibreglass','Polyester'];}
 function fmatOpts(p){if(['roll','velcro','magnetic'].indexOf(p.k)>-1)return [];if(p.k==='fixed')return ['Aluminium','PVC'];return ['Aluminium'];}
 /* PLACEHOLDER RATES: each choice picks a point inside the catalogue's price band. Replace with supplier rates. */
@@ -760,7 +772,7 @@ function drawBoard(){
   if(top.indexOf(byId(S.prod))<0)S.more=true;
   var box=$('bTiles');box.innerHTML='';
   (S.more?top.concat(rest):top).forEach(function(p){var st=statusTxt(p);
-    var b=el('button',{class:'tile',type:'button','aria-pressed':String(S.prod===p.id)},tileArt(p,S.mesh,S.frame)+'<b>'+p.name+'</b><small><i class="dot '+RANGES[p.r].dot+'" style="width:8px;height:8px"></i>'+money(p.lo,p.hi)+(st?', '+st:'')+'</small>');
+    var b=el('button',{class:'tile',type:'button','aria-pressed':String(S.prod===p.id)},tileArt(p,S.mesh,S.frame)+'<span class="rg"><i class="dot '+RANGES[p.r].dot+'" style="width:8px;height:8px"></i>'+RANGES[p.r].name+'</span><b>'+p.name+'</b><small>'+T(RLINE[p.r])+'</small><small class="pr">'+money(p.lo,p.hi)+(st?', '+st:'')+'</small>');
     b.addEventListener('click',function(){S.prod=p.id;drawBoard();});box.appendChild(b);});
   $('moreBtn').hidden=!rest.length;$('moreBtn').textContent=T(S.more?'Fewer options':'More options');
   function sw(boxId,map,cur,set,word){var bx=$(boxId);bx.innerHTML='';Object.keys(map).forEach(function(k){var b=el('button',{class:'sw',type:'button','aria-pressed':String(cur===k),'aria-label':k+' '+word});b.style.background=map[k];b.addEventListener('click',function(){set(k);drawBoard();});bx.appendChild(b);});}
