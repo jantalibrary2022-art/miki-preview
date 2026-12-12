@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIKI | A screen for every home (review draft)</title>
+<meta name="description" content="Review draft of the MIKI website: insect screens for windows, doors, balconies and ventilators, with a planner that gives an indicative price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2A5B;--navy2:#16407F;--green:#2E9E36;--yellow:#FFCB05;--orange:#F47A0C;--sky:#E3EEF8;--tint:#F1F6FB;--muted:#55627A;--line:#D5DFEC;--f:"Nunito","Hind Siliguri",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--navy);font-family:var(--f);font-size:16px;line-height:1.5;font-weight:500}
+html[lang="bn"] body{line-height:1.7}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);font-weight:700;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;line-height:1.2}
+h3{font-size:16px;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--navy2);border-color:var(--navy2)}
+.btn.line{background:#fff;color:var(--navy)} .btn.line:hover{background:var(--tint);border-color:var(--navy)}
+.link{background:none;border:0;padding:0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--navy)}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.g{background:var(--green)}.y{background:var(--yellow)}.o{background:var(--orange)}
+
+.draft{font-size:12px;text-align:center;padding:6px 14px;background:var(--tint);color:var(--muted)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.logo svg{display:block;height:38px;width:auto}
+nav{display:flex;align-items:center;gap:4px}
+nav a{font-weight:600;font-size:15px;text-decoration:none;padding:12px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a[aria-current]{background:var(--tint)}
+#langBtn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;font-weight:700;font-size:14px;cursor:pointer;margin-left:6px}
+
+.view{display:none;padding:12px 0 72px} .view.on{display:block}
+
+/* home */
+#home{text-align:center;padding-top:clamp(8px,3vw,36px)}
+.house{max-width:980px;margin:clamp(12px,3vw,28px) auto 0}
+.house svg{display:block;width:100%;height:auto;border-radius:28px}
+.op{cursor:pointer}
+.op .scr{transform-box:fill-box;transform:translateX(-103%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.op.on .scr{transform:none}
+.op .edge{stroke:transparent;stroke-width:6;fill:transparent}
+.op.on .edge{stroke:var(--orange)}
+.picks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:clamp(16px,3vw,28px)}
+.pick{min-height:52px;padding:0 26px;border-radius:999px;border:2px solid var(--navy);background:#fff;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pick.on,.pick:hover{background:var(--navy);color:#fff}
+.hint{margin-top:14px;font-size:15px}
+.three{display:flex;gap:10px 36px;justify-content:center;flex-wrap:wrap;margin-top:clamp(36px,6vw,64px);font-weight:600;font-size:15px}
+.three span{display:inline-flex;align-items:center;gap:9px}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-14px,10px)}}
+.fly{animation:drift 3.2s ease-in-out infinite}
+
+/* planner */
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
+.stage{position:sticky;top:16px}
+.canvas{background:var(--tint);border-radius:20px;overflow:hidden}
+.canvas svg{display:block;width:100%;height:auto}
+.sw-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.sw-row>div{display:flex;align-items:center;gap:8px}
+.sw-row b{font-size:13px;font-weight:600;color:var(--muted)}
+.sw{width:44px;height:44px;border-radius:50%;border:8px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--navy)}
+.ctl{display:flex;flex-direction:column;gap:26px}
+.ctl h3{margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.size{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.size input,.size select,.field input{min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;font-weight:600;font-size:16px}
+.size input{width:92px;text-align:center}
+.size input.q{width:68px}
+.size .x{color:var(--muted);font-weight:600}
+details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);padding:10px 0 0;text-decoration:underline;text-underline-offset:4px;list-style:none}
+details ol{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{border:2px solid transparent;border-radius:16px;background:var(--tint);padding:10px 10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile svg{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+.tile b{font-size:13.5px;font-weight:700;line-height:1.25}
+.tile small{font-size:12.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tile[aria-pressed="true"]{border-color:var(--navy);background:#fff}
+.price{font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.sub{font-size:14px;color:var(--muted);margin-top:6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.plan{list-style:none;margin:0;padding:0}
+.plan li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.plan small{color:var(--muted)}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding-top:12px}
+
+/* catalogue */
+.rhead{display:flex;align-items:center;gap:10px;margin:36px 0 14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ctile{border:0;border-radius:18px;background:var(--tint);padding:12px 12px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.ctile:hover{background:var(--sky)}
+.ctile svg{display:block;width:100%;height:auto;border-radius:12px;background:#fff;margin-bottom:8px}
+.ctile b{font-size:15px;font-weight:700}
+.ctile span{font-size:14px;color:var(--muted);font-weight:600}
+.tablebox{overflow-x:auto;margin-top:24px;border-radius:16px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600;background:var(--tint)}
+tr:last-child td{border-bottom:0}
+.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:28px}
+.help p{color:var(--muted);font-size:15px;margin-top:6px}
+.tbc{font-size:13px;color:#8A4A00;font-weight:600}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer p{max-width:72ch}
+
+dialog{border:0;border-radius:22px;padding:0;max-width:720px;width:calc(100% - 28px);color:var(--navy)}
+dialog::backdrop{background:rgba(11,42,91,.5)}
+.dlg{display:grid;grid-template-columns:1fr 1.2fr}
+.dlg .art{background:var(--tint);display:flex;align-items:center} .dlg .art svg{display:block;width:100%;height:auto}
+.dlg .body{padding:28px;display:flex;flex-direction:column;gap:12px}
+.dlg ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.dlg dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;margin:0}
+.dlg dt{color:var(--muted)} .dlg dd{margin:0;font-weight:600}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:22px;line-height:1}
+.form{padding:30px;display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px} .field label{font-size:13px;font-weight:600;color:var(--muted)}
+.msg{font-size:14px;font-weight:600;padding:10px 14px;border-radius:12px;background:var(--tint)}
+.msg.ok{background:#E6F4E7} .msg.warn{background:#FFF1E2}
+pre{white-space:pre-wrap;font-family:var(--f);font-size:14px;margin:0;background:var(--tint);padding:14px;border-radius:12px}
+
+#intro{overflow:hidden;position:fixed;inset:0;z-index:50;background:#fff;display:none;align-items:center;justify-content:center;transition:opacity .7s}
+#intro.on{display:flex}
+#intro svg{width:100%;height:100%;overflow:visible}
+#intro button{position:absolute;right:20px;bottom:20px}
+
+@media (max-width:860px){
+  .pgrid,.dlg{grid-template-columns:1fr}
+  .stage{position:static}
+  .help{grid-template-columns:1fr}
+  header .wrap{min-height:64px}
+  .logo svg{height:30px}
+  nav a{padding:12px 8px;font-size:14px}
+  #langBtn{padding:0 12px;margin-left:2px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .view{padding-bottom:48px}
+}
+@media (prefers-reduced-motion:reduce){.fly{animation:none}.op .scr{transition:none}}
+.prog{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--muted)}.prog i{width:26px;height:5px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--navy)}
+.otp{letter-spacing:.5em;text-align:center;font-size:22px!important;max-width:200px}
+.amt{font-size:36px;font-weight:800;line-height:1.1}
+.ph{font-size:12px;font-weight:700;color:#8A4A00;background:#FFF1E2;padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:8px}
+.next{margin:0;padding-left:20px;font-size:14.5px;color:var(--muted)}
+.stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px}.stage{background:var(--tint);border-radius:14px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}.stage b{font-size:26px;font-weight:800;line-height:1.1;color:var(--muted)}.stage.has b{color:var(--navy)}.stage span{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.3}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--tint);white-space:nowrap}.pill.s0{background:#FFF1E2;color:#8A4A00}.pill.s6{background:#E6F4E7;color:#1E6B25}
+#aTable select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:#fff;font-weight:600;font-size:13px;max-width:190px}#aTable select:disabled{opacity:.6}#aTable{min-width:1040px}
+@media (max-width:860px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tcard{background:var(--tint);border-radius:18px;padding:20px}.tsteps{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:0}.tsteps li{display:flex;align-items:center;gap:12px;padding:7px 0;color:var(--muted);font-weight:600;font-size:15px;position:relative}.tsteps i{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--line);background:#fff;flex:none}.tsteps li.done{color:var(--navy)}.tsteps li.done i{background:var(--green);border-color:var(--green)}.tsteps li.now{color:var(--navy);font-weight:800}.tsteps li.now i{border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 4px #FFE3C7}
+.pol{display:flex;flex-direction:column;gap:22px;margin-top:24px}.pol p{color:var(--muted);font-size:15px;margin-top:4px}
+@media (max-width:860px){nav a{padding:12px 6px;font-size:13.5px}}
+.agree{display:flex;gap:12px;align-items:center;font-size:14.5px;min-height:44px;cursor:pointer}.agree input{width:22px;height:22px;flex:none;accent-color:#0B2A5B}
+
+/* ---- soft theme: warm ground, rounded type, pale blue bands, pill buttons, large rounded pictures ---- */
+:root{--tint:#fff;--sky:#E6F2FA;--line:#DAD6C6;--muted:#4F5C73}
+body{background:#F1EEE3;font-weight:600}
+h1{font-weight:900;letter-spacing:0} h2{font-weight:800} h3{font-weight:800}
+.draft{background:#E7E3D4}
+.btn,.pick{font-weight:800}
+.pick{background:#fff;border-color:#fff;box-shadow:0 1px 0 var(--line)} .pick.on,.pick:hover{background:var(--navy);border-color:var(--navy)}
+.house svg{border-radius:40px}
+.canvas{border-radius:32px} .tile{border-radius:22px} .ctile{border-radius:26px} .tcard{border-radius:26px}
+.chip{background:#fff;border-color:#fff;box-shadow:0 1px 0 var(--line)}
+.tablebox{background:#fff;border:0;border-radius:24px} th{background:#F7F5EC}
+.stage{border-radius:20px}
+.msg{background:#F7F5EC} pre{background:#F7F5EC}
+#home{padding-bottom:0}
+.band{background:#E6F2FA;margin-top:72px;padding:76px 0}
+.band.plain{background:transparent;margin-top:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center;text-align:left}
+.split.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.split h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.12}
+.split p{font-size:18px;color:var(--muted);margin-top:16px;max-width:44ch;line-height:1.55}
+.split .btn{margin-top:26px}
+.pic{border-radius:36px;overflow:hidden;background:#fff}
+.pic svg{display:block;width:100%;height:auto}
+.how{text-align:left}
+.how h2{font-size:clamp(26px,3.2vw,38px);font-weight:900}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.step3{background:#fff;border-radius:30px;padding:28px}
+.step3 .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;margin-bottom:16px}
+.step3 h3{font-size:19px} .step3 p{color:var(--muted);margin-top:8px;font-size:16px;line-height:1.5}
+.why{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:18px;font-weight:800;color:var(--navy)}.why li{display:flex;gap:12px;align-items:flex-start}.why li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange);flex:none;margin-top:8px}.why li:nth-child(1)::before{background:var(--green)}.why li:nth-child(2)::before{background:var(--yellow)}.why li:nth-child(4)::before{background:var(--navy)}
+.mini{list-style:none;counter-reset:m;margin:16px 0 0;padding:14px 16px;background:#fff;border-radius:18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:800;color:var(--navy)}.mini li{counter-increment:m;display:flex;align-items:center;gap:8px}.mini li::before{content:counter(m);width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}.mini li:nth-child(1)::before{background:#2E9E36}.mini li:nth-child(2)::before{background:#C99A00}.mini li:nth-child(3)::before{background:#F47A0C}
+footer{border-top:0;background:#E7E3D4;padding-top:28px}
+@media (max-width:860px){.split,.split.rev,.steps3{grid-template-columns:1fr}.band{padding:52px 0;margin-top:52px}.split.rev .pic{order:2}}
+</style>
+</head>
+<body>
+<!-- shared SVG definitions -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+  <defs>
+    <pattern id="meshLogo" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#0B2A5B"/><path d="M10 0H0V10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/></pattern>
+    <pattern id="meshScreen" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#0B2A5B" fill-opacity=".10"/><path d="M10 0H0V10" fill="none" stroke="#0B2A5B" stroke-opacity=".6" stroke-width="1.3"/></pattern>
+    <pattern id="m-black" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#1b1e24" fill-opacity=".16"/><path d="M6 0H0V6" fill="none" stroke="#1b1e24" stroke-opacity=".75" stroke-width="1"/></pattern>
+    <pattern id="m-grey" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#7d8591" fill-opacity=".14"/><path d="M6 0H0V6" fill="none" stroke="#7d8591" stroke-opacity=".9" stroke-width="1"/></pattern>
+    <pattern id="m-white" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff" fill-opacity=".35"/><path d="M6 0H0V6" fill="none" stroke="#fff" stroke-width="1.1"/></pattern>
+    <pattern id="m-steel" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#9aa3ad" fill-opacity=".25"/><path d="M4 0H0V4" fill="none" stroke="#6f7883" stroke-width="1"/></pattern>
+    <pattern id="m-pet" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#1b1e24" fill-opacity=".18"/><path d="M8 0H0V8" fill="none" stroke="#1b1e24" stroke-opacity=".85" stroke-width="2"/></pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDDF3"/><stop offset="1" stop-color="#FFF3CF"/></linearGradient>
+    <g id="L">
+      <polygon points="0,260 0,0 80,0 150,115 220,0 300,0 300,260 222,260 222,130 150,245 78,130 78,260"/>
+      <rect x="340" y="0" width="80" height="260"/>
+      <polygon points="460,0 540,0 540,110 655,0 750,0 640.8,104 760,260 668,260 590,150 540,200 540,260 460,260"/>
+      <rect x="790" y="0" width="80" height="260"/>
+    </g>
+    <g id="marks"><circle cx="380" cy="-62" r="36" fill="#2E9E36"/><circle cx="700" cy="-62" r="36" fill="#FFCB05"/><circle cx="830" cy="-62" r="36" fill="#F47A0C"/><polygon points="550,260 550,222 585,190 620,222 620,260" fill="#F47A0C"/></g>
+  </defs>
+</svg>
+
+<!-- intro animation -->
+<div id="intro" class="on" role="dialog" aria-label="Intro animation">
+  <svg id="stage" viewBox="0 0 1600 900" role="img" aria-label="Mosquitoes fly toward a lit, open window of a house. A mesh screen slides shut and stops it, and the mesh becomes the MIKI logo.">
+    <defs>
+      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2A5B"/><stop offset=".5" stop-color="#3D4A90"/><stop offset=".84" stop-color="#F47A0C"/><stop offset="1" stop-color="#FFCB05"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+      <pattern id="meshFine" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#0B2A5B" fill-opacity=".16"/><path d="M3 0H0V3" fill="none" stroke="#0B2A5B" stroke-opacity=".7" stroke-width=".42"/></pattern>
+      <clipPath id="winClip"><rect x="850" y="520" width="260" height="150"/></clipPath>
+      <g id="mq"><g class="w" fill="#fff" fill-opacity=".35" stroke="#0B1020" stroke-width="1.5"><ellipse cx="2" cy="-15" rx="24" ry="7" transform="rotate(-24 2 -15)"/><ellipse cx="12" cy="-16" rx="22" ry="6" transform="rotate(-52 12 -16)"/></g><g stroke="#0B1020" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-10 4l-8 18 -6 14M2 6l-2 20 4 14M12 5l8 16 10 10"/><path d="M-34 3l-26 9"/></g><ellipse cx="6" cy="0" rx="27" ry="7" fill="#0B1020" transform="rotate(-8)"/><circle cx="-27" cy="1" r="8" fill="#0B1020"/></g>
+    </defs>
+    <g id="cam"></g>
+    <rect id="white" x="-4000" y="-5000" width="9600" height="10900" fill="#fff" opacity="0"/>
+    <g id="letters" transform="translate(360 330)" opacity="0"><use href="#L" fill="url(#meshLogo)"/></g>
+    <rect id="cover" x="358" y="175" width="884" height="510" fill="url(#meshLogo)" opacity="0"/>
+    <g id="dot1"><circle r="36" fill="#2E9E36"/></g><g id="dot2"><circle r="36" fill="#FFCB05"/></g><g id="dot3"><circle r="36" fill="#F47A0C"/></g>
+    <g id="house" opacity="0"><polygon points="550,260 550,222 585,190 620,222 620,260" fill="#F47A0C"/></g>
+    <text id="tag" x="795" y="672" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="600" font-size="62" fill="#0B2A5B" opacity="0">A screen for every home.</text>
+  </svg>
+  <button class="btn line" id="skipIntro" type="button">Skip intro</button>
+</div>
+
+
+<div class="draft">Review draft, prices are indicative and nothing here places an order.</div>
+<header><div class="wrap">
+  <a class="logo" href="#home" aria-label="MIKI home"><svg viewBox="-10 -110 890 380" role="img" aria-label="MIKI"><use href="#L" fill="#0B2A5B"/><use href="#marks"/></svg></a>
+  <nav aria-label="Main"><a href="#screens">All screens</a><a href="#track">Track order</a><a href="#help">Help</a><button id="langBtn" type="button" aria-label="Switch language">বাংলা</button></nav>
+</div></header>
+
+<main>
+<section class="view" id="home"><div class="wrap">
+  <h1>Where do you need a screen?</h1>
+  <div class="house" id="houseBox"></div>
+  <div class="picks" id="picks"></div>
+  <p class="hint muted">Tap an opening to plan its screen.</p>
+  <p style="margin-top:10px"><button class="link" type="button" id="seeHow" style="display:inline-flex;align-items:center;gap:8px"><span>See how it works</span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v11M4 9.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
+  <div class="three"><span><i class="dot g"></i>Keep insects out</span><span><i class="dot y"></i>Let fresh air in</span><span><i class="dot o"></i>Comfortable, healthier living</span></div>
+</div>
+  <div class="band"><div class="wrap split">
+    <div><h2>Open your windows again.</h2><p>A MIKI screen lets the breeze in and keeps mosquitoes out, so the family can sit by an open window in the evening.</p><a class="btn" href="#plan">Plan your screen</a></div>
+    <div class="pic" id="picA"></div>
+  </div></div>
+  <div class="band plain" id="howSec"><div class="wrap how">
+    <h2>How it works</h2>
+    <div class="steps3">
+      <div class="step3"><div class="n" style="background:#2E9E36">1</div><h3>Tell us the opening and its size</h3><p>Pick a window, door, balcony or ventilator, enter the size and see an estimate.</p></div>
+      <div class="step3"><div class="n" style="background:#C99A00">2</div><h3>We visit and confirm the price</h3><p>Our local team measures the opening and gives you the final price.</p></div>
+      <div class="step3"><div class="n" style="background:#F47A0C">3</div><h3>We make it and fit it</h3><p>Your screen is made to size and installed at your home.</p></div>
+    </div>
+  </div></div>
+  <div class="band" style="margin-top:0"><div class="wrap split rev">
+    <div class="pic" id="picB"></div>
+    <div><h2>Why MIKI</h2><p style="color:var(--navy);font-weight:800">A unique way to get a high-quality mosquito screen: plan it online, see the price, and have it fitted at home.</p><p>Coils and sprays last one night. A screen is fitted once and works every day, with the windows open.</p><ul class="why"><li>See your price online before anyone visits</li><li>Made to the size of your opening</li><li>Measured and fitted by our local team</li><li>Book with your phone number, and track the order to your door</li></ul></div>
+  </div></div>
+</section>
+
+<section class="view" id="plan"><div class="wrap">
+  <h2>Plan your screen</h2>
+  <div class="pgrid">
+    <div class="stage">
+      <div class="canvas"><svg id="draw" viewBox="0 0 460 360" role="img" aria-label="Drawing of your opening with the chosen screen"></svg></div>
+      <div class="sw-row"><div><b>Mesh</b><span class="chips" id="bMesh"></span></div><div id="frameBox"><b>Frame</b><span class="chips" id="bFrame"></span></div></div>
+    </div>
+    <div class="ctl">
+      <div class="chips" id="bOpen"></div>
+      <div>
+        <h3>Size</h3>
+        <div class="size">
+          <input id="bw" type="number" inputmode="decimal" min="1" step="any" value="120" aria-label="Width">
+          <span class="x">×</span>
+          <input id="bh" type="number" inputmode="decimal" min="1" step="any" value="135" aria-label="Height">
+          <select id="bu" aria-label="Unit"><option value="cm">cm</option><option value="in">inches</option><option value="ft">feet</option></select>
+          <span class="x" style="margin-left:8px">×</span>
+          <input id="bq" class="q" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" aria-label="How many">
+        </div>
+        <details><summary>How to measure</summary><ol><li>Measure the width at the top, middle and bottom of the opening, and enter the smallest of the three.</li><li>Measure the height at the left, centre and right, and enter the smallest.</li><li>Measure the opening itself, not the existing shutter or grille.</li></ol></details>
+      </div>
+      <div>
+        <h3>Screen</h3>
+        <div class="tiles" id="bTiles"></div>
+        <button class="link" id="moreBtn" type="button" style="margin-top:6px">More options</button>
+      </div>
+      <div aria-live="polite">
+        <p class="muted" style="font-size:14px;font-weight:600">Estimated price</p>
+        <p class="price" id="eBig"></p>
+        <p class="sub" id="eSub"></p>
+        <div class="acts"><button class="btn" id="bookBtn" type="button">Book a measurement visit</button><button class="link" id="addPlan" type="button">Add another opening</button></div>
+        <p class="sub" style="margin-top:14px">Our team measures before anything is made, and the final price is confirmed then.</p>
+        <ol class="mini"><li>Estimate now</li><li>We visit and confirm the price</li><li>We make it and fit it</li></ol>
+      </div>
+      <div id="planBox" hidden><h3>Your plan</h3><ul class="plan" id="planList"></ul><div class="tot"><span>Total</span><span id="totalV"></span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="view" id="screens"><div class="wrap">
+  <h2>All screens</h2>
+  <p class="muted" style="margin-top:6px">Twelve screens in three ranges.</p>
+  <div class="chips" id="fApp" style="margin-top:18px"></div>
+  <div id="catalog"></div>
+  <p style="margin-top:28px"><a class="link" href="#compare" style="display:inline-flex;align-items:center">Compare all screens in a table</a></p>
+</div></section>
+
+<section class="view" id="compare"><div class="wrap">
+  <h2>Compare solutions</h2>
+  <div class="tablebox"><table id="cmp"></table></div>
+  <p style="margin-top:20px"><a class="link" href="#screens" style="display:inline-flex;align-items:center">Back to all screens</a></p>
+</div></section>
+
+<section class="view" id="help"><div class="wrap">
+  <h2>Help and support</h2>
+  <div class="help">
+    <div><h3>Find an installer</h3><p>Measurement and installation visits are planned for Kolkata first, with Durgapur to follow.</p><p class="tbc">Service areas and partner list to be confirmed</p></div>
+    <div><h3>Warranty</h3><p>Mesh and material warranty and installation workmanship warranty are stated separately for each product.</p><p class="tbc">Terms to be confirmed with suppliers</p></div>
+    <div><h3>Maintenance</h3><p>Cleaning method, repair and replacement mesh for each screen type.</p><p class="tbc">Content to be written once products are finalised</p></div>
+    <div><h3>Suppliers and fabricators</h3><p>Mesh, frame and mechanism suppliers, and workshops that fabricate to size.</p></div>
+    <div><h3>Installers</h3><p>Local teams who measure on site and install.</p></div>
+    <div><h3>Retailers</h3><p>Shops that want to stock rolls, kits and removable screens.</p><p class="tbc">Registration form and contact details to be added: [PARTNER EMAIL] [PHONE]</p></div>
+  </div>
+</div></section>
+
+<section class="view" id="admin"><div class="wrap">
+  <h2>Team view</h2>
+  <p class="muted" style="margin-top:6px;max-width:70ch">A demonstration of the back office. Every booking from the website lands here, the team confirms the measurement, passes the order to a supplier and tracks it to installation. All orders and supplier names below are sample data.</p>
+  <div class="stages" id="aStages"></div>
+  <p class="muted" id="aTotals" style="font-size:14.5px;margin-top:14px"></p>
+  <div class="tablebox"><table id="aTable"></table></div>
+</div></section>
+
+<section class="view" id="track"><div class="wrap" style="max-width:720px">
+  <h2>Track your order</h2>
+  <div id="trackBody" style="margin-top:20px;display:flex;flex-direction:column;gap:14px"></div>
+</div></section>
+
+<section class="view" id="policies"><div class="wrap" style="max-width:820px">
+  <h2>Policies</h2>
+  <p class="tbc" style="margin-top:8px">Drafts to be written and checked by a lawyer before the payment gateway application.</p>
+  <div class="pol">
+    <div><h3>Privacy policy</h3><p>What we collect (name, phone, address, measurements, photos), why we collect it, who it is shared with (suppliers, installers, the payment gateway), and how to ask for deletion.</p></div>
+    <div><h3>Terms and conditions</h3><p>Indicative estimates and the final price after measurement, measurements supplied by the customer, made-to-measure orders, warranty and liability.</p></div>
+    <div><h3>Cancellation and refund policy</h3><p>When the booking advance is refunded, cancellation before and after the measurement visit, cancellation after production starts, and how many days a refund takes.</p></div>
+    <div><h3>Delivery and installation policy</h3><p>Service areas, lead time from confirmed price to installation, and what happens if a visit is missed.</p></div>
+    <div><h3>Contact us</h3><p>Registered business name, address, phone, email and grievance contact.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Prices shown are indicative and may vary depending on mesh material, frame specifications, dimensions, opening mechanism and installation requirements. Final pricing will be provided after measurement and product selection. Applicable taxes and additional charges will be shown in the quotation.</p>
+  <a class="link" href="#policies" style="font-size:13px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center">Policies</a>
+  <a class="link" href="#admin" style="font-size:13px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center">Team view (demo)</a>
+  <button class="link" type="button" id="replayIntro" style="font-size:13px;font-weight:600;color:var(--muted)">Replay intro animation</button>
+</div></footer>
+
+<dialog id="dlg"><button class="x" type="button" aria-label="Close" data-close>×</button><div class="dlg" id="dlgBody"></div></dialog>
+<dialog id="book"><button class="x" type="button" aria-label="Close" data-close>×</button>
+  <div class="form" id="bookBody"></div>
+</dialog>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function el(tag,attrs,html){var e=document.createElement(tag);for(var k in attrs||{})e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e;}
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+
+/* ---------- language: English and Bangla ---------- */
+var lang='en'; try{ if(localStorage.getItem('mikiLang')==='bn') lang='bn'; }catch(e){}
+var BN={
+"Review draft.":"রিভিউ খসড়া।",
+"Prices are indicative planning bands and the drawings are illustrative. Nothing on this page places an order.":"দামগুলো আনুমানিক এবং ছবিগুলো শুধু বোঝানোর জন্য। এই পাতা থেকে কোনো অর্ডার যায় না।",
+"Shop by application":"কোথায় লাগাবেন","Products":"প্রোডাক্ট","Compare":"তুলনা","Support":"সাপোর্ট","Partners":"পার্টনার","Plan your screen":"আপনার স্ক্রিন প্ল্যান করুন",
+"Insect-screen solutions for every home":"প্রতিটি বাড়ির জন্য মশা-পোকা আটকানোর স্ক্রিন",
+"A screen for every home.":"প্রতিটি বাড়ির জন্য একটি স্ক্রিন।",
+"Mosquito screens for windows, doors, balconies and ventilators. Pick your opening, enter the size, and see which screen fits and what it is likely to cost.":"জানালা, দরজা, বারান্দা ও ভেন্টিলেটরের জন্য মশারোধী স্ক্রিন। কোথায় লাগাবেন বেছে নিন, মাপ লিখুন, আর দেখে নিন কোন স্ক্রিন মানাবে এবং আনুমানিক কত খরচ হবে।",
+"See all screens":"সব স্ক্রিন দেখুন","Keep insects out":"মশা-পোকা বাইরে রাখুন","Let fresh air in":"টাটকা হাওয়া আসতে দিন","Comfortable, healthier living":"আরামদায়ক, স্বাস্থ্যকর জীবন",
+"Where do you need a screen?":"কোথায় স্ক্রিন লাগাতে চান?",
+"Shop by product type":"প্রোডাক্টের ধরন অনুযায়ী","Three ranges, twelve screens":"তিনটি রেঞ্জ, বারোটি স্ক্রিন",
+"Essential is affordable and removable. Comfort is framed for everyday use. Premium is retractable and specialised.":"Essential সাশ্রয়ী এবং খুলে রাখা যায়। Comfort ফ্রেম-সহ, রোজকার ব্যবহারের জন্য। Premium গুটিয়ে রাখা যায় এবং বিশেষ প্রয়োজনের জন্য।",
+"Application":"ব্যবহার","Product type":"ধরন","All":"সব",
+"Window":"জানালা","Door":"দরজা","Balcony":"বারান্দা","Ventilator":"ভেন্টিলেটর",
+"Mesh rolls and kits":"Mesh roll ও kit","Magnetic and Velcro":"Magnetic ও Velcro","Fixed and hinged":"Fixed ও hinged","Specialised mesh":"বিশেষ জাল",
+"Essential range":"Essential রেঞ্জ","Comfort range":"Comfort রেঞ্জ","Premium range":"Premium রেঞ্জ",
+"Affordable and removable screens, for budget, rental and DIY needs.":"সাশ্রয়ী ও খুলে রাখা যায় এমন স্ক্রিন, কম বাজেট, ভাড়াবাড়ি ও DIY-এর জন্য।",
+"Framed and everyday screens, durable and easy to use.":"ফ্রেম-সহ রোজকার স্ক্রিন, টেকসই ও ব্যবহার করা সহজ।",
+"Retractable and specialised screens, space-saving and for larger openings.":"গুটিয়ে রাখা যায় এমন ও বিশেষ স্ক্রিন, জায়গা বাঁচায় এবং বড় খোলা জায়গার জন্য।",
+"per sq. ft.":"প্রতি sq. ft.","per kit":"প্রতি কিট","Details":"বিস্তারিত","Plan this":"প্ল্যান করুন","Plan this screen":"এই স্ক্রিন প্ল্যান করুন",
+"On request":"অনুরোধে পাওয়া যাবে","Status to confirm":"এখনও ঠিক হয়নি","At launch":"শুরু থেকেই",
+"No screens match both filters. Clear one of them to see more.":"দুটি ফিল্টারে কোনো স্ক্রিন মিলছে না। একটি সরিয়ে আবার দেখুন।",
+"Compare solutions":"তুলনা করুন","Side by side":"পাশাপাশি দেখুন",
+"Screen":"স্ক্রিন","Range":"রেঞ্জ","Indicative price":"আনুমানিক দাম","Mechanism":"কীভাবে খোলে","Suits":"কোথায় মানায়","Installation":"ইনস্টলেশন","Availability":"কবে পাওয়া যাবে","Warranty":"ওয়ারেন্টি","Lead time":"কত দিনে",
+"Self-install":"নিজে লাগানো যায়","Professional":"পেশাদার টিম","To be confirmed":"পরে জানানো হবে",
+"Indicative price. Final pricing after measurement and product selection.":"আনুমানিক দাম। মাপ নেওয়া ও প্রোডাক্ট বাছাইয়ের পর চূড়ান্ত দাম জানানো হবে।",
+"Design board":"ডিজাইন বোর্ড",
+"Enter your own measurements to get an indicative estimate. Where we have a local team, they visit, take the final measurement and confirm the price before anything is made.":"নিজের মাপ দিয়ে আনুমানিক খরচ জেনে নিন। যেখানে আমাদের স্থানীয় টিম আছে, তারা এসে চূড়ান্ত মাপ নেবে এবং কিছু তৈরি হওয়ার আগে দাম নিশ্চিত করবে।",
+"Choose the opening":"কোথায় লাগাবেন বেছে নিন","Enter the size":"মাপ লিখুন","Pick a screen":"স্ক্রিন বেছে নিন",
+"Width":"প্রস্থ","Height":"উচ্চতা","Unit":"একক","How many":"কয়টি","cm":"সেমি","inches":"ইঞ্চি","feet":"ফুট",
+"How to measure":"কীভাবে মাপবেন",
+"Measure the width at the top, middle and bottom of the opening, and enter the smallest of the three.":"খোলা জায়গার উপরে, মাঝখানে ও নিচে প্রস্থ মাপুন, তিনটির মধ্যে সবচেয়ে ছোটটি লিখুন।",
+"Measure the height at the left, centre and right, and enter the smallest.":"বাঁ দিকে, মাঝখানে ও ডান দিকে উচ্চতা মাপুন, সবচেয়ে ছোটটি লিখুন।",
+"Measure the opening itself, not the existing shutter or grille.":"খোলা জায়গাটাই মাপুন, পাল্লা বা গ্রিল নয়।",
+"What matters most":"আপনার কাছে কোনটা বেশি জরুরি","Lowest cost":"কম খরচ","Everyday use":"রোজকার ব্যবহার","Space-saving":"জায়গা বাঁচানো","Suggested":"প্রস্তাবিত",
+"Mesh colour":"জালের রং","Frame finish":"ফ্রেমের রং",
+"Indicative estimate":"আনুমানিক খরচ","Add to my plan":"আমার প্ল্যানে যোগ করুন","Plan total":"প্ল্যানের মোট","Remove":"বাদ দিন","Enter width and height":"প্রস্থ ও উচ্চতা লিখুন",
+"Estimates use indicative price bands. Final pricing is given after measurement and product selection. Taxes and additional charges are shown in the quotation.":"এই হিসাব আনুমানিক দামের ভিত্তিতে করা। মাপ নেওয়া ও প্রোডাক্ট বাছাইয়ের পর চূড়ান্ত দাম জানানো হবে। কর ও অতিরিক্ত খরচ কোটেশনে দেখানো হবে।",
+"Request a measurement visit":"মাপ নেওয়ার ভিজিট বুক করুন","Name":"নাম","Phone":"ফোন","Send request":"অনুরোধ পাঠান",
+"Request summary":"অনুরোধের সারাংশ","Review draft: nothing has been sent. On the live site this goes to the MIKI team.":"রিভিউ খসড়া: কিছুই পাঠানো হয়নি। আসল সাইটে এটি MIKI টিমের কাছে যাবে।",
+"Service, warranty and care":"সার্ভিস, ওয়ারেন্টি ও যত্ন",
+"Find an installer":"ইনস্টলার খুঁজুন","Measurement and installation visits are planned for Kolkata first, with Durgapur to follow.":"মাপ নেওয়া ও ইনস্টলেশনের ভিজিট প্রথমে কলকাতায় শুরু হবে, এরপর দুর্গাপুরে।",
+"Service areas and partner list to be confirmed":"সার্ভিস এলাকা ও পার্টনারের তালিকা পরে ঠিক হবে",
+"Mesh and material warranty and installation workmanship warranty are stated separately for each product.":"প্রতিটি প্রোডাক্টের জন্য জাল ও মালপত্রের ওয়ারেন্টি এবং ইনস্টলেশনের কাজের ওয়ারেন্টি আলাদা করে জানানো হবে।",
+"Terms to be confirmed with suppliers":"শর্তগুলো সাপ্লায়ারদের সঙ্গে ঠিক করা বাকি",
+"Maintenance":"রক্ষণাবেক্ষণ","Cleaning method, repair and replacement mesh for each screen type.":"প্রতিটি ধরনের স্ক্রিনের পরিষ্কার করার নিয়ম, মেরামত ও জাল বদলানো।",
+"Content to be written once products are finalised":"প্রোডাক্ট চূড়ান্ত হলে এই অংশ লেখা হবে",
+"Become a partner":"পার্টনার হোন","Work with MIKI":"MIKI-র সঙ্গে কাজ করুন",
+"Suppliers and fabricators":"সাপ্লায়ার ও ফ্যাব্রিকেটর","Mesh, frame and mechanism suppliers, and workshops that fabricate to size.":"জাল, ফ্রেম ও যন্ত্রাংশের সাপ্লায়ার, এবং মাপ অনুযায়ী তৈরি করে এমন কারখানা।",
+"Installers":"ইনস্টলার","Local teams who measure on site and install.":"স্থানীয় টিম, যারা বাড়িতে গিয়ে মাপ নেয় ও লাগিয়ে দেয়।",
+"Retailers":"দোকানদার","Shops that want to stock rolls, kits and removable screens.":"যে দোকান রোল, কিট ও খুলে রাখা যায় এমন স্ক্রিন রাখতে চায়।",
+"Registration form and contact details to be added: [PARTNER EMAIL] [PHONE]":"রেজিস্ট্রেশন ফর্ম ও যোগাযোগের তথ্য পরে যোগ হবে: [PARTNER EMAIL] [PHONE]",
+"Prices shown are indicative and may vary depending on mesh material, frame specifications, dimensions, opening mechanism and installation requirements. Final pricing will be provided after measurement and product selection. Applicable taxes and additional charges will be shown in the quotation.":"দেখানো দাম আনুমানিক, এবং জালের ধরন, ফ্রেম, মাপ, খোলার ব্যবস্থা ও ইনস্টলেশনের প্রয়োজন অনুযায়ী বদলাতে পারে। মাপ নেওয়া ও প্রোডাক্ট বাছাইয়ের পর চূড়ান্ত দাম জানানো হবে। প্রযোজ্য কর ও অতিরিক্ত খরচ কোটেশনে দেখানো হবে।",
+"Fibreglass or polyester mesh":"ফাইবারগ্লাস বা পলিয়েস্টারের জাল","Black, grey or white":"কালো, ধূসর বা সাদা",
+"Supplied in rolls for DIY cutting or replacing existing mesh":"রোল হিসেবে পাওয়া যায়, নিজে কেটে লাগানো বা পুরোনো জাল বদলানোর জন্য",
+"Fibreglass or polyester mesh with adhesive hook-and-loop fastening":"ফাইবারগ্লাস বা পলিয়েস্টারের জাল, আঠালো Velcro দিয়ে আটকানো",
+"Removable for cleaning":"পরিষ্কারের জন্য খুলে নেওয়া যায়","Cut to size":"মাপ অনুযায়ী কাটা",
+"Fibreglass or polyester mesh with magnetic strips or frame":"ফাইবারগ্লাস বা পলিয়েস্টারের জাল, চুম্বকের পট্টি বা ফ্রেম-সহ",
+"Windows and selected doors, subject to opening design":"জানালা ও কিছু দরজার জন্য, খোলা জায়গার গঠন অনুযায়ী",
+"Pre-cut or cut-to-size mesh":"আগে থেকে কাটা বা মাপ অনুযায়ী কাটা জাল","Adhesive fastening strips and accessories":"আঠালো পট্টি ও আনুষঙ্গিক জিনিস",
+"Self-installation without specialist tools":"বিশেষ যন্ত্র ছাড়াই নিজে লাগানো যায়",
+"Fibreglass or polyester mesh in aluminium or PVC frame":"অ্যালুমিনিয়াম বা PVC ফ্রেমে ফাইবারগ্লাস বা পলিয়েস্টারের জাল",
+"Fixed installation, removable-frame option":"স্থায়ীভাবে লাগানো, খোলা যায় এমন ফ্রেমের বিকল্পও আছে","Windows and ventilators":"জানালা ও ভেন্টিলেটরের জন্য",
+"Aluminium frame with fibreglass, polyester or SS mesh":"অ্যালুমিনিয়াম ফ্রেম, ফাইবারগ্লাস, পলিয়েস্টার বা SS জাল-সহ",
+"Hinges, handle and optional magnetic closure or latch":"কবজা, হাতল এবং চাইলে চুম্বকের বন্ধনী বা ছিটকিনি","Doors and windows":"দরজা ও জানালার জন্য",
+"Aluminium frame, sliding track and rollers":"অ্যালুমিনিয়াম ফ্রেম, sliding track ও রোলার","Single or multiple panels":"এক বা একাধিক পাল্লা",
+"Sliding windows and balcony doors":"Sliding জানালা ও বারান্দার দরজার জন্য",
+"Fibreglass or polyester mesh in aluminium housing":"অ্যালুমিনিয়ামের খোলের ভেতরে ফাইবারগ্লাস বা পলিয়েস্টারের জাল",
+"Spring-loaded or chain-operated":"স্প্রিং বা চেন দিয়ে চলে","Vertical or horizontal operation":"উপর-নিচে বা পাশাপাশি টানা যায়",
+"Pleated fibreglass or polyester mesh":"ভাঁজ করা ফাইবারগ্লাস বা পলিয়েস্টারের জাল","Aluminium frame and tracks":"অ্যালুমিনিয়াম ফ্রেম ও track",
+"Balconies and French doors":"বারান্দা ও French door-এর জন্য",
+"Two retractable mesh panels, centre opening":"গুটিয়ে রাখা যায় এমন দুটি জালের পাল্লা, মাঝখান থেকে খোলে","Aluminium tracks and profiles":"অ্যালুমিনিয়াম track ও profile",
+"Wider balcony and patio openings":"চওড়া বারান্দা ও উঠোনের খোলা জায়গার জন্য",
+"Stainless-steel 304 mesh in aluminium frame":"অ্যালুমিনিয়াম ফ্রেমে স্টেইনলেস স্টিল 304 জাল","Fixed, hinged or sliding configurations":"Fixed, hinged বা sliding, তিন রকমেই পাওয়া যায়",
+"For heavy-use locations":"বেশি ব্যবহারের জায়গার জন্য",
+"Reinforced polyester or heavy-duty mesh":"মজবুত পলিয়েস্টার বা ভারী কাজের জাল","Higher resistance to scratching and tearing":"আঁচড় ও ছেঁড়া বেশি সহ্য করে",
+"For homes with cats and dogs":"যে বাড়িতে বিড়াল বা কুকুর আছে",
+"Loose mesh":"খোলা জাল","Hook-and-loop":"Velcro","Magnetic":"চুম্বক","Adhesive strips":"আঠালো পট্টি","Fixed":"স্থায়ী","Hinged":"কবজা-সহ","Slides sideways":"পাশে সরিয়ে খোলে",
+"Roller, retractable":"রোলার, গুটিয়ে রাখা যায়","Pleated, folds sideways":"ভাঁজ হয়ে পাশে সরে","Pleated, centre opening":"ভাঁজ হয়, মাঝখান থেকে খোলে","Fixed, hinged or sliding":"Fixed, hinged বা sliding",
+"All screens":"সব স্ক্রিন","Help":"সাহায্য",
+"Review draft, prices are indicative and nothing here places an order.":"রিভিউ খসড়া, দামগুলো আনুমানিক এবং এখান থেকে কোনো অর্ডার যায় না।",
+"Size":"মাপ","More options":"আরও বিকল্প","Fewer options":"কম দেখান","Estimated price":"আনুমানিক দাম",
+"Book a measurement visit":"মাপ নেওয়ার ভিজিট বুক করুন","Add another opening":"আরও একটি জায়গা যোগ করুন","Your plan":"আপনার প্ল্যান",
+"Our team measures before anything is made, and the final price is confirmed then.":"কিছু তৈরি হওয়ার আগে আমাদের টিম মাপ নেয়, তখনই চূড়ান্ত দাম জানানো হয়।",
+"Compare all screens in a table":"সব স্ক্রিন টেবিলে তুলনা করুন","Back to all screens":"সব স্ক্রিনে ফিরুন","Help and support":"সাহায্য ও সাপোর্ট",
+"Mesh":"জাল","Frame":"ফ্রেম","Tap an opening to plan its screen.":"যেখানে স্ক্রিন চান সেখানে ট্যাপ করুন।",
+"Twelve screens in three ranges.":"তিনটি রেঞ্জে বারোটি স্ক্রিন।","Total":"মোট",
+"Send OTP":"OTP পাঠান","Verify your phone":"ফোন নম্বর যাচাই করুন","Review draft: no SMS is sent, enter any 4 digits.":"রিভিউ খসড়া: কোনো SMS যায় না, যেকোনো ৪টি সংখ্যা লিখুন।",
+"Verify":"যাচাই করুন","Change number":"নম্বর বদলান","Pay the booking advance":"বুকিংয়ের অগ্রিম দিন","placeholder amount":"নমুনা অঙ্ক",
+"The advance is adjusted in your final bill. You pay the balance after our team confirms the measurement and the price.":"অগ্রিম টাকা আপনার চূড়ান্ত বিল থেকে বাদ যাবে। আমাদের টিম মাপ ও দাম নিশ্চিত করার পর বাকি টাকা দেবেন।",
+"Review draft: no payment is taken.":"রিভিউ খসড়া: কোনো টাকা নেওয়া হয় না।","Card":"কার্ড","Net banking":"নেট ব্যাংকিং",
+"Booking confirmed":"বুকিং নিশ্চিত হয়েছে","Booking reference":"বুকিং নম্বর","Our team calls you to fix the visit time.":"ভিজিটের সময় ঠিক করতে আমাদের টিম আপনাকে ফোন করবে।",
+"They measure the opening and confirm the final price.":"তারা মাপ নিয়ে চূড়ান্ত দাম জানাবে।","You pay the balance, then the screen is made and installed.":"আপনি বাকি টাকা দেবেন, তারপর স্ক্রিন তৈরি করে লাগিয়ে দেওয়া হবে।","Done":"ঠিক আছে",
+"Team view (demo)":"টিম ভিউ (ডেমো)","See this order in the team view":"টিম ভিউতে এই অর্ডার দেখুন","Track order":"অর্ডার ট্র্যাক","Track your order":"আপনার অর্ডার ট্র্যাক করুন","Enter the phone number you booked with.":"যে ফোন নম্বর দিয়ে বুক করেছিলেন সেটি লিখুন।",
+"Review draft: enter 9000000001 to see a sample order, or the number you used for a booking in this visit.":"রিভিউ খসড়া: নমুনা অর্ডার দেখতে 9000000001 লিখুন, অথবা এই ভিজিটে যে নম্বর দিয়ে বুক করেছেন সেটি।",
+"No orders found for this number.":"এই নম্বরে কোনো অর্ডার পাওয়া যায়নি।","Use another number":"অন্য নম্বর দিন",
+"Booked":"বুক হয়েছে","Visit scheduled":"ভিজিটের সময় ঠিক হয়েছে","Price confirmed":"দাম নিশ্চিত হয়েছে","Being made":"তৈরি হচ্ছে","On its way":"পথে আছে","Installed":"লাগানো হয়েছে",
+"Policies":"নীতিমালা","Drafts to be written and checked by a lawyer before the payment gateway application.":"পেমেন্ট গেটওয়ের আবেদনের আগে এই খসড়াগুলো লিখে একজন আইনজীবীকে দিয়ে দেখিয়ে নিতে হবে।",
+"Privacy policy":"গোপনীয়তা নীতি","Terms and conditions":"শর্তাবলি","Cancellation and refund policy":"বাতিল ও টাকা ফেরতের নীতি","Delivery and installation policy":"ডেলিভারি ও ইনস্টলেশন নীতি","Contact us":"যোগাযোগ",
+"What we collect (name, phone, address, measurements, photos), why we collect it, who it is shared with (suppliers, installers, the payment gateway), and how to ask for deletion.":"আমরা কী তথ্য নিই (নাম, ফোন, ঠিকানা, মাপ, ছবি), কেন নিই, কাদের সঙ্গে ভাগ করি (সাপ্লায়ার, ইনস্টলার, পেমেন্ট গেটওয়ে), এবং কীভাবে তথ্য মুছে ফেলার অনুরোধ করা যায়।",
+"Indicative estimates and the final price after measurement, measurements supplied by the customer, made-to-measure orders, warranty and liability.":"আনুমানিক হিসাব ও মাপ নেওয়ার পরের চূড়ান্ত দাম, গ্রাহকের দেওয়া মাপ, মাপ অনুযায়ী তৈরি অর্ডার, ওয়ারেন্টি ও দায়।",
+"When the booking advance is refunded, cancellation before and after the measurement visit, cancellation after production starts, and how many days a refund takes.":"কখন বুকিংয়ের অগ্রিম ফেরত দেওয়া হয়, মাপ নেওয়ার ভিজিটের আগে ও পরে বাতিল, তৈরি শুরু হওয়ার পরে বাতিল, এবং টাকা ফেরত পেতে কত দিন লাগে।",
+"Service areas, lead time from confirmed price to installation, and what happens if a visit is missed.":"সার্ভিস এলাকা, দাম নিশ্চিত হওয়া থেকে লাগানো পর্যন্ত কত দিন লাগে, এবং ভিজিট না হলে কী হবে।",
+"Registered business name, address, phone, email and grievance contact.":"নিবন্ধিত ব্যবসার নাম, ঠিকানা, ফোন, ইমেল ও অভিযোগ জানানোর যোগাযোগ।",
+"Open your windows again.":"আবার জানালা খুলে রাখুন।",
+"A MIKI screen lets the breeze in and keeps mosquitoes out, so the family can sit by an open window in the evening.":"MIKI স্ক্রিন হাওয়া ঢুকতে দেয় আর মশা আটকায়, তাই সন্ধেবেলা পরিবার খোলা জানালার পাশে বসতে পারে।",
+"How it works":"কীভাবে কাজ হয়","Tell us the opening and its size":"কোথায় লাগাবেন আর মাপ কত, জানান",
+"Pick a window, door, balcony or ventilator, enter the size and see an estimate.":"জানালা, দরজা, বারান্দা বা ভেন্টিলেটর বেছে নিন, মাপ লিখুন, আনুমানিক দাম দেখুন।",
+"We visit and confirm the price":"আমরা এসে দাম নিশ্চিত করি","Our local team measures the opening and gives you the final price.":"আমাদের স্থানীয় টিম মাপ নিয়ে চূড়ান্ত দাম জানায়।",
+"We make it and fit it":"আমরা তৈরি করে লাগিয়ে দিই","Your screen is made to size and installed at your home.":"আপনার স্ক্রিন মাপ অনুযায়ী তৈরি হয়ে আপনার বাড়িতে লাগানো হয়।",
+"Why MIKI":"কেন MIKI","See how it works":"কীভাবে কাজ হয় দেখুন","Estimate now":"এখন আনুমানিক দাম","A unique way to get a high-quality mosquito screen: plan it online, see the price, and have it fitted at home.":"উন্নত মানের মশারোধী স্ক্রিন পাওয়ার এক অনন্য উপায়: অনলাইনে প্ল্যান করুন, দাম দেখুন, আর বাড়িতে লাগিয়ে নিন।","Coils and sprays last one night. A screen is fitted once and works every day, with the windows open.":"কয়েল আর স্প্রে এক রাতের জন্য। স্ক্রিন একবার লাগালে রোজ কাজ করে, জানালা খোলা রেখেই।",
+"See your price online before anyone visits":"কেউ আসার আগেই অনলাইনে দাম দেখে নিন","Made to the size of your opening":"আপনার জানালা-দরজার মাপ অনুযায়ী তৈরি","Measured and fitted by our local team":"আমাদের স্থানীয় টিম মাপ নেয় ও লাগিয়ে দেয়","Book with your phone number, and track the order to your door":"ফোন নম্বর দিয়ে বুক করুন, আর অর্ডার বাড়ি পৌঁছানো পর্যন্ত ট্র্যাক করুন",
+"Replay intro animation":"ইন্ট্রো অ্যানিমেশন আবার দেখুন","Skip intro":"ইন্ট্রো বাদ দিন","drawing is illustrative":"ছবিটি শুধু বোঝানোর জন্য"
+};
+function T(s){return (lang==='bn'&&BN[s])||s;}
+function L(en,bn){return lang==='bn'?bn:en;}
+var ORIG=new WeakMap();
+function translateDOM(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return (p==='SCRIPT'||p==='STYLE'||p==='PRE'||n.parentNode.id==='langBtn')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}}),n;
+  while((n=w.nextNode())){
+    var raw=n.nodeValue, en=ORIG.get(n); if(en==null){en=raw.trim(); if(!en||!BN[en])continue;}
+    var want=lang==='bn'?BN[en]:en, lead=raw.match(/^\s*/)[0], trail=raw.match(/\s*$/)[0];
+    if(raw.trim()!==want){ORIG.set(n,en);n.nodeValue=lead+want+trail;}
+  }
+}
+var tPending=false;
+new MutationObserver(function(){if(tPending)return;tPending=true;requestAnimationFrame(function(){tPending=false;translateDOM();});}).observe(document.body,{childList:true,subtree:true});
+
+/* ---------- catalogue data, taken from the MIKI catalogue document ---------- */
+var RANGES={ess:{name:'Essential',desc:'Affordable and removable screens, for budget, rental and DIY needs.',dot:'g',code:'ESS'},
+            com:{name:'Comfort',desc:'Framed and everyday screens, durable and easy to use.',dot:'y',code:'COM'},
+            pre:{name:'Premium',desc:'Retractable and specialised screens, space-saving and for larger openings.',dot:'o',code:'PRE'}};
+var APPS={window:'Window',door:'Door',balcony:'Balcony',ventilator:'Ventilator'};
+var TYPES={roll:'Mesh rolls and kits',mag:'Magnetic and Velcro',fix:'Fixed and hinged',slide:'Sliding',roller:'Roller',pleat:'Pleated',spec:'Specialised mesh'};
+var P=[
+ {n:1,id:'rolls',name:'Mesh rolls',r:'ess',t:'roll',k:'roll',lo:25,hi:120,unit:'sqft',apps:['window','door','balcony','ventilator'],launch:1,mech:'Loose mesh',inst:'Self-install',
+  specs:['Fibreglass or polyester mesh','Black, grey or white','Supplied in rolls for DIY cutting or replacing existing mesh']},
+ {n:2,id:'velcro',name:'Velcro screens',r:'ess',t:'mag',k:'velcro',lo:90,hi:150,unit:'sqft',apps:['window','ventilator'],launch:1,mech:'Hook-and-loop',inst:'Self-install',
+  specs:['Fibreglass or polyester mesh with adhesive hook-and-loop fastening','Removable for cleaning','Cut to size']},
+ {n:3,id:'magnetic',name:'Magnetic screens',r:'ess',t:'mag',k:'magnetic',lo:120,hi:180,unit:'sqft',apps:['window','door'],launch:1,mech:'Magnetic',inst:'Self-install',
+  specs:['Fibreglass or polyester mesh with magnetic strips or frame','Removable for cleaning','Windows and selected doors, subject to opening design']},
+ {n:4,id:'kit',name:'DIY screen kits',r:'ess',t:'roll',k:'velcro',lo:299,hi:999,unit:'kit',apps:['window','door','balcony','ventilator'],launch:-1,mech:'Adhesive strips',inst:'Self-install',
+  specs:['Pre-cut or cut-to-size mesh','Adhesive fastening strips and accessories','Self-installation without specialist tools']},
+ {n:5,id:'fixed',name:'Fixed-frame screens',r:'com',t:'fix',k:'fixed',lo:140,hi:240,unit:'sqft',apps:['window','ventilator'],launch:1,mech:'Fixed',inst:'Professional',
+  specs:['Fibreglass or polyester mesh in aluminium or PVC frame','Fixed installation, removable-frame option','Windows and ventilators']},
+ {n:6,id:'hinged',name:'Hinged screens',r:'com',t:'fix',k:'hinged',lo:180,hi:300,unit:'sqft',apps:['door','window'],launch:1,mech:'Hinged',inst:'Professional',
+  specs:['Aluminium frame with fibreglass, polyester or SS mesh','Hinges, handle and optional magnetic closure or latch','Doors and windows']},
+ {n:7,id:'sliding',name:'Sliding screens',r:'com',t:'slide',k:'sliding',lo:180,hi:330,unit:'sqft',apps:['window','balcony'],launch:1,mech:'Slides sideways',inst:'Professional',
+  specs:['Aluminium frame, sliding track and rollers','Single or multiple panels','Sliding windows and balcony doors']},
+ {n:8,id:'roller',name:'Roller screens',r:'pre',t:'roller',k:'roller',lo:220,hi:380,unit:'sqft',apps:['window'],launch:1,mech:'Roller, retractable',inst:'Professional',
+  specs:['Fibreglass or polyester mesh in aluminium housing','Spring-loaded or chain-operated','Vertical or horizontal operation']},
+ {n:9,id:'pleated',name:'Pleated screens',r:'pre',t:'pleat',k:'pleated',lo:250,hi:450,unit:'sqft',apps:['balcony','door'],launch:1,mech:'Pleated, folds sideways',inst:'Professional',
+  specs:['Pleated fibreglass or polyester mesh','Aluminium frame and tracks','Balconies and French doors']},
+ {n:10,id:'dpleated',name:'Double pleated screens',r:'pre',t:'pleat',k:'dpleated',lo:350,hi:500,unit:'sqft',apps:['balcony'],launch:0,mech:'Pleated, centre opening',inst:'Professional',
+  specs:['Two retractable mesh panels, centre opening','Aluminium tracks and profiles','Wider balcony and patio openings']},
+ {n:11,id:'ss304',name:'SS 304 screens',r:'pre',t:'spec',k:'ss304',lo:250,hi:400,unit:'sqft',apps:['window','door'],launch:0,mech:'Fixed, hinged or sliding',inst:'Professional',
+  specs:['Stainless-steel 304 mesh in aluminium frame','Fixed, hinged or sliding configurations','For heavy-use locations']},
+ {n:12,id:'pet',name:'Pet-resistant screens',r:'pre',t:'spec',k:'pet',lo:300,hi:550,unit:'sqft',apps:['window','door','balcony'],launch:0,mech:'Fixed, hinged or sliding',inst:'Professional',
+  specs:['Reinforced polyester or heavy-duty mesh','Higher resistance to scratching and tearing','For homes with cats and dogs']}
+];
+P.forEach(function(p){p.code='MIK-'+RANGES[p.r].code+'-'+('00'+p.n).slice(-3);});
+function byId(id){return P.filter(function(p){return p.id===id;})[0];}
+function unitTxt(p){return T(p.unit==='kit'?'per kit':'per sq. ft.');}
+function priceTxt(p){return inr(p.lo)+' – '+inr(p.hi)+' <small>'+unitTxt(p)+'</small>';}
+function appList(p,lower){return p.apps.map(function(a){var v=T(APPS[a]);return lower&&lang==='en'?v.toLowerCase():v;}).join(', ');}
+function statusTxt(p){return p.launch===1?'':T(p.launch===0?'On request':'Status to confirm');}
+
+/* ---------- screen drawings ---------- */
+var FRAMES={white:'#F4F4F1',ivory:'#EFE6CF',brown:'#6B4A32',black:'#22252B',silver:'#B9BEC6'};
+function screenSVG(k,x,y,w,h,mesh,frame){
+  var m='url(#m-'+(k==='ss304'?'steel':k==='pet'?'pet':mesh)+')', f=FRAMES[frame]||FRAMES.silver, s='', e='#2a2f3a';
+  var t=Math.max(4,Math.min(w,h)*0.045);
+  function fr(X,Y,W,H){return '<rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" fill="'+m+'"/><rect x="'+(X+t/2)+'" y="'+(Y+t/2)+'" width="'+(W-t)+'" height="'+(H-t)+'" fill="none" stroke="'+f+'" stroke-width="'+t+'"/><rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" fill="none" stroke="'+e+'" stroke-opacity=".45" stroke-width="1"/>';}
+  if(k==='roll'){s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+m+'" stroke="'+e+'" stroke-opacity=".5" stroke-dasharray="2 4"/>';}
+  else if(k==='velcro'){s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+m+'"/><rect x="'+(x+t/2)+'" y="'+(y+t/2)+'" width="'+(w-t)+'" height="'+(h-t)+'" fill="none" stroke="#B5AC97" stroke-width="'+t+'" stroke-dasharray="5 3"/>';}
+  else if(k==='magnetic'){s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+m+'"/><rect x="'+(x+t/2)+'" y="'+(y+t/2)+'" width="'+(w-t)+'" height="'+(h-t)+'" fill="none" stroke="#2c2f36" stroke-width="'+t+'"/>';}
+  else if(k==='hinged'){s=fr(x,y,w,h);[0.15,0.5,0.85].forEach(function(q){s+='<rect x="'+(x-3)+'" y="'+(y+h*q-7)+'" width="7" height="14" rx="2" fill="'+e+'"/>';});s+='<rect x="'+(x+w-t-7)+'" y="'+(y+h/2-13)+'" width="5" height="26" rx="2.5" fill="'+e+'"/>';}
+  else if(k==='sliding'){var hw=w*0.54;s=fr(x+w-hw,y,hw,h)+fr(x,y,hw,h);s+='<path d="M'+(x+hw*0.3)+' '+(y+h/2)+'h'+(hw*0.4)+'m-7 -6l7 6l-7 6" fill="none" stroke="'+e+'" stroke-width="2"/>';}
+  else if(k==='roller'){s='<rect x="'+x+'" y="'+(y+10)+'" width="'+w+'" height="'+(h-10)+'" fill="'+m+'"/><rect x="'+(x-3)+'" y="'+y+'" width="'+(w+6)+'" height="16" rx="4" fill="'+f+'" stroke="'+e+'" stroke-opacity=".45"/><rect x="'+x+'" y="'+(y+h-7)+'" width="'+w+'" height="7" fill="'+f+'" stroke="'+e+'" stroke-opacity=".45"/><rect x="'+(x+w/2-12)+'" y="'+(y+h-3)+'" width="24" height="7" rx="3" fill="'+e+'"/>';}
+  else if(k==='pleated'||k==='dpleated'){s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+m+'"/>';var n=Math.max(6,Math.round(w/9));for(var i=1;i<n;i++){s+='<line x1="'+(x+w*i/n)+'" y1="'+y+'" x2="'+(x+w*i/n)+'" y2="'+(y+h)+'" stroke="'+e+'" stroke-opacity="'+(i%2?.5:.2)+'"/>';}
+    s+='<rect x="'+(x+t/2)+'" y="'+(y+t/2)+'" width="'+(w-t)+'" height="'+(h-t)+'" fill="none" stroke="'+f+'" stroke-width="'+t+'"/>';
+    if(k==='dpleated'){s+='<rect x="'+(x+w/2-5)+'" y="'+y+'" width="10" height="'+h+'" fill="'+f+'" stroke="'+e+'" stroke-opacity=".45"/>';}else{s+='<rect x="'+(x+w-t-8)+'" y="'+y+'" width="8" height="'+h+'" fill="'+f+'" stroke="'+e+'" stroke-opacity=".45"/>';}}
+  else{s=fr(x,y,w,h);}
+  return s;
+}
+function cardArt(p){return '<svg viewBox="0 0 300 170" role="img" aria-label="Illustration of '+p.name.toLowerCase()+'"><rect width="300" height="170" fill="#E4ECF1"/><path d="M0 170V130Q80 100 160 124T300 112V170Z" fill="#CFE2C9"/>'+screenSVG(p.k,85,22,130,126,'black','silver')+'</svg>';}
+function appArt(a){
+  var s='<svg viewBox="0 0 200 130" aria-hidden="true">';
+  if(a==='window')s+=screenSVG('fixed',55,20,90,80,'grey','silver')+'<rect x="48" y="100" width="104" height="6" fill="#0B2A5B"/>';
+  if(a==='door')s+=screenSVG('hinged',72,12,56,106,'grey','silver')+'<rect x="40" y="118" width="120" height="3" fill="#0B2A5B"/>';
+  if(a==='balcony')s+=screenSVG('sliding',40,14,120,86,'grey','silver')+'<path d="M30 118V96h140v22M30 104h140M50 96v22M70 96v22M90 96v22M110 96v22M130 96v22M150 96v22" fill="none" stroke="#0B2A5B" stroke-width="2.5"/>';
+  if(a==='ventilator')s+=screenSVG('fixed',62,42,76,44,'grey','silver');
+  return s+'</svg>';
+}
+
+
+function tileArt(p,mesh,frame){return '<svg viewBox="0 0 200 130" aria-hidden="true"><rect width="200" height="130" fill="#E3EEF8"/>'+screenSVG(p.k,52,14,96,102,mesh||'black',frame||'silver')+'</svg>';}
+function bigArt(p){return '<svg viewBox="0 0 300 240" role="img" aria-label="'+p.name+'"><rect width="300" height="240" fill="#E3EEF8"/>'+screenSVG(p.k,75,30,150,180,'black','silver')+'</svg>';}
+
+
+/* ---------- illustrated house scene, shared by the front page (day) and the intro (dusk) ---------- */
+var OPEN=[{k:'balcony',x:490,y:300,w:280,h:170,floor:1},{k:'ventilator',x:968,y:306,w:108,h:54},{k:'door',x:560,y:520,w:130,h:200,floor:1},{k:'window',x:850,y:520,w:260,h:150}];
+function scene(th,mode){
+  var dusk=th==='dusk',p=th+(mode==='home'?'':mode),s='';
+  var C=dusk?{sky:['#0B2A5B','#3D4A90','#F47A0C','#FFCB05'],hill1:'#2A3F7A',hill2:'#182C5C',lawn:['#17472F','#0B2A22'],path:['#6A7098','#454B74'],wall:['#C6CAE4','#959BC4'],plinth:'#6F749B',roof:['#7A3C45','#48243C'],trim:'#DDE0F2',frame:'#0B2A5B',inte:['#FFEFB8','#FFCB6B'],curtain:'#FFF6D6',trunk:'#3A2A2E',leaf:['#17582E','#1F6C3A','#0F4322'],rail:'#0B2A5B',cloud:'#8E7FB5',cop:.35}
+             :{sky:['#8FC6F0','#CDE7FA','#EEF7FD','#FFF3D2'],hill1:'#BFE0BA',hill2:'#9FD09C',lawn:['#84CF74','#4FA857'],path:['#F3EBD9','#DCCFB4'],wall:['#FFFEFA','#F0E9D9'],plinth:'#D3C8B0',roof:['#E5823A','#B5531A'],trim:'#FFFFFF',frame:'#0B2A5B',inte:['#7E9BB8','#BFD2E4'],curtain:'#FBF6EA',trunk:'#7A5536',leaf:['#2E9E36','#48B851','#23832B'],rail:'#0B2A5B',cloud:'#FFFFFF',cop:.95};
+  function lg(id,cols,horiz){var o='<linearGradient id="'+p+id+'" x1="0" y1="0" x2="'+(horiz?1:0)+'" y2="'+(horiz?0:1)+'">';cols.forEach(function(c,i){o+='<stop offset="'+(i/(cols.length-1))+'" stop-color="'+c+'"/>';});return o+'</linearGradient>';}
+  function U(id){return 'url(#'+p+id+')';}
+  function tree(x,y,k){var o='<ellipse cx="'+(x+20*k)+'" cy="'+(y+4)+'" rx="'+(110*k)+'" ry="'+(14*k)+'" fill="#000" opacity=".2" filter="'+U('blur')+'"/><rect x="'+(x-10*k)+'" y="'+(y-160*k)+'" width="'+(20*k)+'" height="'+(162*k)+'" rx="'+(7*k)+'" fill="'+C.trunk+'"/><path d="M'+x+' '+(y-110*k)+'l'+(34*k)+' '+(-38*k)+'" stroke="'+C.trunk+'" stroke-width="'+(9*k)+'" stroke-linecap="round"/>';
+    [[0,-215,82,0],[-66,-172,60,0],[66,-178,62,0],[-32,-262,54,0],[38,-266,52,0],[44,-150,44,2],[-24,-240,42,1],[30,-205,34,1],[-70,-186,26,1]].forEach(function(c){o+='<circle cx="'+(x+c[0]*k)+'" cy="'+(y+c[1]*k)+'" r="'+(c[2]*k)+'" fill="'+C.leaf[c[3]]+'"'+(c[3]?' opacity=".85"':'')+'/>';});return o;}
+  function bush(x,y,k,fl){var o='<ellipse cx="'+x+'" cy="'+(y+2)+'" rx="'+(64*k)+'" ry="'+(9*k)+'" fill="#000" opacity=".2" filter="'+U('blur')+'"/>';
+    [[0,-30,38,0],[-36,-20,27,0],[38,-22,29,0],[-8,-40,20,1],[22,-16,18,2]].forEach(function(c){o+='<circle cx="'+(x+c[0]*k)+'" cy="'+(y+c[1]*k)+'" r="'+(c[2]*k)+'" fill="'+C.leaf[c[3]]+'"'+(c[3]?' opacity=".85"':'')+'/>';});
+    if(fl)[[-22,-36],[4,-52],[26,-34],[-4,-22]].forEach(function(c,i){o+='<circle cx="'+(x+c[0]*k)+'" cy="'+(y+c[1]*k)+'" r="'+(4.5*k)+'" fill="'+(i%2?'#FFCB05':'#F47A0C')+'"/>';});return o;}
+  function cloud(x,y,k){return '<g fill="'+C.cloud+'" opacity="'+C.cop+'"><ellipse cx="'+x+'" cy="'+y+'" rx="'+(90*k)+'" ry="'+(26*k)+'"/><ellipse cx="'+(x-40*k)+'" cy="'+(y-18*k)+'" rx="'+(44*k)+'" ry="'+(28*k)+'"/><ellipse cx="'+(x+22*k)+'" cy="'+(y-26*k)+'" rx="'+(54*k)+'" ry="'+(34*k)+'"/></g>';}
+  function drapes(o){var a=o.w*.2,q=o.w*.07;return '<g fill="'+C.curtain+'" opacity="'+(dusk?.75:.95)+'"><path d="M'+o.x+' '+o.y+'h'+a+'q'+(-q)+' '+(o.h*.55)+' '+(-a*.7)+' '+o.h+'H'+o.x+'Z"/><path d="M'+(o.x+o.w)+' '+o.y+'h'+(-a)+'q'+q+' '+(o.h*.55)+' '+(a*.7)+' '+o.h+'H'+(o.x+o.w)+'Z"/></g><g stroke="#000" stroke-opacity=".1" stroke-width="1.5" fill="none"><path d="M'+(o.x+a*.45)+' '+o.y+'q'+(-q*.6)+' '+(o.h*.5)+' '+(-a*.3)+' '+o.h+'"/><path d="M'+(o.x+o.w-a*.45)+' '+o.y+'q'+(q*.6)+' '+(o.h*.5)+' '+(a*.3)+' '+o.h+'"/></g>';}
+  function person(cx,hy,r,bot,top,long,cup){var sk='#B9794F',hair='#2A1E1A',o2='';
+    if(long)o2+='<rect x="'+(cx-r*1.08)+'" y="'+(hy-r*.5)+'" width="'+(r*2.16)+'" height="'+(r*2.5)+'" rx="'+(r*.9)+'" fill="'+hair+'"/>';
+    o2+='<path d="M'+(cx-r*2)+' '+bot+'V'+(hy+r*2.75)+'q0 '+(-r*.95)+' '+(r*.95)+' '+(-r*.95)+'h'+(r*2.1)+'q'+(r*.95)+' 0 '+(r*.95)+' '+(r*.95)+'V'+bot+'Z" fill="'+top+'"/><rect x="'+(cx-r*.36)+'" y="'+(hy+r*.7)+'" width="'+(r*.72)+'" height="'+(r*1.2)+'" rx="'+(r*.3)+'" fill="'+sk+'"/>';
+    o2+='<circle cx="'+cx+'" cy="'+(hy-r*.22)+'" r="'+(r*1.04)+'" fill="'+hair+'"/><ellipse cx="'+cx+'" cy="'+(hy+r*.16)+'" rx="'+(r*.86)+'" ry="'+(r*.84)+'" fill="'+sk+'"/>';
+    if(cup)o2+='<path d="M'+(cx+r*1.7)+' '+(hy+r*3.2)+'q'+(r*.5)+' '+(r*1.5)+' '+(-r*1.1)+' '+(r*1.7)+'" fill="none" stroke="'+sk+'" stroke-width="'+(r*.55)+'" stroke-linecap="round"/><rect x="'+(cx-r*.1)+'" y="'+(hy+r*4.2)+'" width="'+(r*.95)+'" height="'+(r*.95)+'" rx="'+(r*.2)+'" fill="#fff"/>';
+    return o2;}
+  function fig(t,cx,cy,k){var H='#2B1B17',g='<g transform="translate('+cx+' '+cy+') scale('+k+')">';
+    function face(sk,rx,ry){return '<circle cx="'+(-rx)+'" cy="2" r="2.6" fill="'+sk+'"/><circle cx="'+rx+'" cy="2" r="2.6" fill="'+sk+'"/><ellipse rx="'+rx+'" ry="'+ry+'" fill="'+sk+'"/><circle cx="-8" cy="6.5" r="2.8" fill="#E8866A" opacity=".4"/><circle cx="8" cy="6.5" r="2.8" fill="#E8866A" opacity=".4"/><path d="M-8.2 -4.2q3.2 -2.2 6.2 -.2M2 -4.4q3 -2 6.2 .2" fill="none" stroke="'+H+'" stroke-width="1.2" stroke-linecap="round"/>';}
+    function eyes(r){return '<ellipse cx="-5" cy="1" rx="'+r+'" ry="'+(r*1.25)+'" fill="'+H+'"/><ellipse cx="5" cy="1" rx="'+r+'" ry="'+(r*1.25)+'" fill="'+H+'"/><circle cx="-4.5" cy=".4" r=".55" fill="#fff"/><circle cx="5.5" cy=".4" r=".55" fill="#fff"/>';}
+    if(t==='mother'){
+      g+='<path d="M-18 -4C-21 -27 21 -27 18 -4L21 34Q0 44 -21 34Z" fill="'+H+'"/>'
+       +'<path d="M-31 150V46C-31 31 -19 25 -8 22H8C19 25 31 31 31 46V150Z" fill="#2E9E36"/>'
+       +'<path d="M8 22C19 25 31 31 31 46V62L-31 118V92L15 25Z" fill="#48B851"/><path d="M31 62L-31 118" stroke="#FFCB05" stroke-width="3.4"/><path d="M15 25L-31 92" stroke="#FFCB05" stroke-width="2" opacity=".8"/>'
+       +'<path d="M-8 22L0 35L8 22Z" fill="#B97A50"/><rect x="-5.5" y="11" width="11" height="13" rx="4" fill="#B97A50"/>'
+       +face('#C68A5E',13.6,16)
+       +'<path d="M-14.6 -2C-16 -21 -4 -20 0 -16.5C4 -20 16 -21 14.6 -2C12 -10 6 -12.5 0 -12.5C-6 -12.5 -12 -10 -14.6 -2Z" fill="'+H+'"/>'
+       +eyes(1.5)+'<circle cy="-6.4" r="1.35" fill="#C8202F"/><path d="M-4.6 8.2q4.6 4.2 9.2 0" fill="none" stroke="#7A3326" stroke-width="1.5" stroke-linecap="round"/>'
+       +'<circle cx="-13.8" cy="7.5" r="1.9" fill="#FFCB05"/><circle cx="13.8" cy="7.5" r="1.9" fill="#FFCB05"/>';
+    }else if(t==='child'){
+      g+='<path d="M-25 130V44C-25 31 -15 26 -7 23H7C15 26 25 31 25 44V130Z" fill="#FFCB05"/><path d="M-7.5 23q7.5 9 15 0" fill="none" stroke="#E2A900" stroke-width="3"/><rect x="-5" y="12" width="10" height="12" rx="4" fill="#C08258"/>'
+       +face('#CF946A',14.2,15.2)
+       +'<path d="M-15.2 0C-18 -24 18 -24 15.2 0C13 -8 8 -11 3 -9.5C-3 -13 -12 -9 -15.2 0Z" fill="'+H+'"/><path d="M-3 -18q4 -6 9 -3" fill="none" stroke="'+H+'" stroke-width="3" stroke-linecap="round"/>'
+       +eyes(1.8)+'<path d="M-5.2 7.6q5.2 6.4 10.4 0Z" fill="#7A3326"/><path d="M-3.4 9.6q3.4 2.6 6.8 0" fill="#F4B6A6"/>';
+    }else{
+      g+='<path d="M-33 150V47C-33 32 -20 25 -8 22H8C20 25 33 32 33 47V150Z" fill="#F47A0C"/><path d="M0 26V150" stroke="#C85F06" stroke-width="2"/><circle cx="0" cy="44" r="1.8" fill="#FFE2C2"/><circle cx="0" cy="58" r="1.8" fill="#FFE2C2"/><path d="M-9 22q9 7 18 0v5q-9 6 -18 0Z" fill="#FF9A3D"/><rect x="-5.5" y="11" width="11" height="13" rx="4" fill="#A56B42"/>'
+       +face('#B67A4E',13.8,16)
+       +'<path d="M-14.8 -1C-17 -23 17 -23 14.8 -1C12.5 -9.5 7 -13 0 -13C-7 -13 -12.5 -9.5 -14.8 -1Z" fill="'+H+'"/>'
+       +eyes(1.5)+'<path d="M-6 6.4q6 -3.4 12 0q-6 2.6 -12 0Z" fill="'+H+'"/><path d="M-4 10q4 3 8 0" fill="none" stroke="#7A3326" stroke-width="1.4" stroke-linecap="round"/>'
+       +'<path d="M30 52Q40 88 16 80" fill="none" stroke="#F47A0C" stroke-width="12" stroke-linecap="round"/><circle cx="13" cy="79" r="5.6" fill="#B67A4E"/>'
+       +'<rect x="-3" y="67" width="14" height="13" rx="2.5" fill="#fff"/><path d="M-3 70q-6 0 -6 4t6 4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M1 62q-3 -4 0 -8M7 62q3 -4 0 -8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>';
+    }
+    return g+'</g>';}
+  function opening(o){var x=o.x,y=o.y,w=o.w,h=o.h,eh=o.floor?9:18,g='';
+    g+='<rect x="'+(x-9)+'" y="'+(y-5)+'" width="'+(w+18)+'" height="'+(h+eh)+'" rx="8" fill="#000" opacity=".28" filter="'+U('soft')+'"/><rect x="'+(x-10)+'" y="'+(y-10)+'" width="'+(w+20)+'" height="'+(h+10+eh)+'" rx="8" fill="'+C.trim+'"/>';
+    var inner='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+U('int')+'"/>';
+    if(o.k==='window'){inner+='<path d="M'+(x+62)+' '+y+'v30" stroke="'+C.frame+'" stroke-width="2"/><path d="M'+(x+42)+' '+(y+50)+'a20 20 0 0 1 40 0z" fill="#F47A0C"/>'+(dusk?'<circle cx="'+(x+62)+'" cy="'+(y+54)+'" r="46" fill="'+U('lit')+'"/>':'')+'<rect x="'+(x+w-78)+'" y="'+(y+h-42)+'" width="34" height="42" rx="5" fill="'+C.frame+'"/><path d="M'+(x+w-61)+' '+(y+h-42)+'c-20-22-24-42-10-56M'+(x+w-61)+' '+(y+h-42)+'c16-24 24-40 12-60M'+(x+w-61)+' '+(y+h-42)+'v-54" fill="none" stroke="'+C.leaf[1]+'" stroke-width="6" stroke-linecap="round"/>'+fig('mother',x+152,y+50,1)+fig('child',x+104,y+90,.8)+'<path d="M'+(x+127)+' '+(y+100)+'Q'+(x+128)+' '+(y+116)+' '+(x+121)+' '+(y+124)+'" fill="none" stroke="#2E9E36" stroke-width="11" stroke-linecap="round"/><ellipse cx="'+(x+119)+'" cy="'+(y+127)+'" rx="6" ry="4.6" fill="#C68A5E"/>';}
+    if(o.k==='balcony'){inner+=fig('father',x+184,y+50,1);}
+    if(o.k==='ventilator'){inner+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#000" opacity="'+(dusk?.12:.38)+'"/>';for(var i=0;i<4;i++){var ly=y+5+i*12.4;inner+='<path d="M'+(x+5)+' '+(ly+7)+'L'+(x+9)+' '+ly+'H'+(x+w-5)+'L'+(x+w-9)+' '+(ly+7)+'Z" fill="'+(dusk?'#FFF6D6':'#E6F0F8')+'" opacity=".92"/><rect x="'+(x+5)+'" y="'+(ly+7)+'" width="'+(w-14)+'" height="2.5" fill="#000" opacity=".25"/>';}}
+    if(o.k==='door'){inner+='<rect x="'+x+'" y="'+(y+h-40)+'" width="'+w+'" height="40" fill="#000" opacity=".12"/><path d="M'+(x+18)+' '+(y+h)+'l22-26h50l22 26z" fill="#F47A0C" opacity=".8"/>';}
+    if(o.k==='balcony'||o.k==='window')inner+=drapes(o);
+    inner+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="16" fill="#000" opacity=".2"/><rect x="'+x+'" y="'+y+'" width="9" height="'+h+'" fill="#000" opacity=".1"/>';
+    var mull=(o.k==='balcony'||o.k==='window')?'<line x1="'+(x+w/2)+'" y1="'+y+'" x2="'+(x+w/2)+'" y2="'+(y+h)+'" stroke="'+C.frame+'" stroke-width="5"/>':'';
+    var scr='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#meshMid)"/><rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+(w-6)+'" height="'+(h-6)+'" fill="none" stroke="'+C.frame+'" stroke-width="6"/>'+mull+'<rect x="'+(x+w-16)+'" y="'+(y+h/2-15)+'" width="5" height="30" rx="2.5" fill="#fff"/>';
+    if(mode==='home'){g+='<g class="op" data-open="'+o.k+'" clip-path="'+U('c-'+o.k)+'">'+inner+'<g class="scr">'+scr+'</g></g>';}
+    else if(o.k==='window'){g+='<g clip-path="'+U('c-'+o.k)+'">'+inner+'<g'+(mode==='intro'?' id="panel"':'')+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#meshFine)"/><rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+(w-6)+'" height="'+(h-6)+'" fill="none" stroke="'+C.frame+'" stroke-width="6"/><rect x="'+(x+w-16)+'" y="'+(y+h/2-15)+'" width="4" height="30" rx="2" fill="#fff"/></g></g>';}
+    else g+='<g clip-path="'+U('c-'+o.k)+'">'+inner+'</g>';
+    g+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="none" stroke="'+C.frame+'" stroke-width="4"/>';
+    if(!o.floor)g+='<rect x="'+(x-14)+'" y="'+(y+h+19)+'" width="'+(w+28)+'" height="12" fill="'+U('eave')+'" opacity=".6"/><rect x="'+(x-20)+'" y="'+(y+h+8)+'" width="'+(w+40)+'" height="12" rx="4" fill="'+C.trim+'"/>';
+    return g;}
+  s+='<defs>'+lg('sky',C.sky)+lg('wall',C.wall)+lg('roof',C.roof)+lg('lawn',C.lawn)+lg('int',C.inte)+lg('path',C.path)
+    +'<linearGradient id="'+p+'eave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+    +'<linearGradient id="'+p+'side" x1="0" y1="0" x2="1" y2="0"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".13"/></linearGradient>'
+    +'<radialGradient id="'+p+'sun"><stop offset="0" stop-color="#FFF3B0" stop-opacity=".95"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>'
+    +'<radialGradient id="'+p+'lit"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>'
+    +'<filter id="'+p+'blur" x="-40%" y="-200%" width="180%" height="500%"><feGaussianBlur stdDeviation="9"/></filter><filter id="'+p+'soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>';
+  OPEN.forEach(function(o){s+='<clipPath id="'+p+'c-'+o.k+'"><rect x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.h+'"/></clipPath>';});
+  s+='</defs><rect x="-4000" y="-5000" width="9600" height="4310" fill="'+C.sky[0]+'"/><rect x="-4000" y="-700" width="9600" height="1500" fill="'+U('sky')+'"/>';
+  if(dusk){s+='<g fill="#fff">';[[210,120,2.5],[420,70,2],[1010,90,2.5],[1330,160,2],[1480,70,2.5],[700,130,1.8],[90,220,2],[1180,40,1.8],[560,40,2.2]].forEach(function(c){s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'"/>';});s+='</g>'+cloud(300,420,1.1)+cloud(1250,360,.9);
+    s+='<circle cx="1330" cy="712" r="240" fill="'+U('sun')+'"/><circle cx="1330" cy="716" r="84" fill="#FFCB05"/>';}
+  else{s+='<circle cx="1290" cy="205" r="150" fill="'+U('sun')+'"/><circle cx="1290" cy="205" r="52" fill="#FFCB05"/>'+cloud(330,230,1)+cloud(1010,150,.7)+cloud(1480,330,.9);}
+  s+='<path d="M-800 700C-300 590 100 640 420 650S900 585 1300 640S2000 590 2400 650V780H-800Z" fill="'+C.hill1+'"/><path d="M-800 720C-200 650 200 690 600 680S1300 660 1700 690S2200 670 2400 700V780H-800Z" fill="'+C.hill2+'"/>';
+  s+='<path d="M-800 716Q800 700 2400 716V5200H-800Z" fill="'+U('lawn')+'"/><path d="M572 722C556 780 470 850 360 930H790C736 850 694 780 678 722Z" fill="'+U('path')+'"/>';
+  s+=tree(230,722,1.3)+tree(1420,720,.95)+'<ellipse cx="820" cy="726" rx="480" ry="24" fill="#000" opacity=".28" filter="'+U('blur')+'"/>';
+  s+='<rect x="420" y="262" width="760" height="460" fill="'+U('wall')+'"/><rect x="420" y="262" width="760" height="460" fill="'+U('side')+'"/><rect x="420" y="692" width="760" height="30" fill="'+C.plinth+'"/><rect x="420" y="276" width="760" height="54" fill="'+U('eave')+'"/>';
+  s+='<rect x="428" y="480" width="744" height="18" fill="'+U('eave')+'" opacity=".55"/><rect x="412" y="466" width="776" height="15" rx="4" fill="'+C.trim+'"/>';
+  s+='<path d="M368 268L466 170Q474 162 486 162H1114Q1126 162 1134 170L1232 268Q1238 280 1224 280H376Q362 280 368 268Z" fill="'+U('roof')+'"/><g stroke="#000" stroke-opacity=".13" stroke-width="2" fill="none"><path d="M446 190H1154M424 214H1176M402 238H1198M382 260H1218"/></g><rect x="364" y="270" width="872" height="13" rx="6" fill="'+C.frame+'"/>';
+  OPEN.forEach(function(o){s+=opening(o);});
+  s+='<rect x="462" y="484" width="336" height="20" fill="'+U('eave')+'"/><rect x="452" y="468" width="356" height="17" rx="5" fill="'+C.trim+'"/><g stroke="'+C.rail+'" fill="none" stroke-linecap="round"><path d="M464 398H796" stroke-width="7"/><path stroke-width="3" d="M468 398v70M492 398v70M516 398v70M540 398v70M564 398v70M588 398v70M612 398v70M636 398v70M660 398v70M684 398v70M708 398v70M732 398v70M756 398v70M780 398v70M792 398v70"/></g>';
+  s+='<rect x="480" y="384" width="92" height="18" rx="6" fill="'+C.roof[1]+'"/>'+bush(526,392,.5,1)+'<rect x="690" y="384" width="92" height="18" rx="6" fill="'+C.roof[1]+'"/>'+bush(736,392,.5,1);
+  s+='<rect x="526" y="716" width="198" height="14" rx="4" fill="'+C.plinth+'"/><rect x="540" y="704" width="170" height="14" rx="4" fill="'+C.trim+'"/>';
+  s+=(dusk?'<circle cx="730" cy="566" r="76" fill="'+U('lit')+'"/>':'')+'<path d="M722 548h16l5 26h-26z" fill="'+(dusk?'#FFE9A8':'#F6EFD9')+'" stroke="'+C.frame+'" stroke-width="3" stroke-linejoin="round"/><rect x="726" y="540" width="8" height="8" fill="'+C.frame+'"/>';
+  s+='<rect x="846" y="686" width="268" height="22" rx="6" fill="'+C.roof[1]+'"/>'+bush(900,694,.55,1)+bush(980,694,.6,1)+bush(1060,694,.55,1);
+  s+=bush(1214,724,1.05,0)+bush(402,726,.9,1)+bush(1290,728,.7,1);
+  if(mode==='home'){OPEN.forEach(function(o){s+='<g class="op" data-open="'+o.k+'"><rect class="edge" x="'+(o.x-10)+'" y="'+(o.y-10)+'" width="'+(o.w+20)+'" height="'+(o.h+(o.floor?19:28))+'" rx="8"/></g>';});
+    s+='<g transform="translate(1250 470) scale(.7)"><g class="fly"><use href="#mq"/></g></g><g transform="translate(1318 392) scale(.5)"><g class="fly" style="animation-delay:-1.1s;animation-duration:2.6s"><use href="#mq"/></g></g><g transform="translate(372 392) scale(-.55 .55)"><g class="fly" style="animation-delay:-2s;animation-duration:3.8s"><use href="#mq"/></g></g>';}
+ else if(mode==='intro')s+='<circle id="ring" cx="1060" cy="550" r="4" fill="none" stroke="#F47A0C" stroke-width="2.4" opacity="0"/><g id="f1"><use href="#mq"/></g><g id="f2"><use href="#mq"/></g><g id="f3"><use href="#mq"/></g><g id="f4"><use href="#mq"/></g><g id="mosq"><use href="#mq"/></g>';
+  return s;
+}
+$('cam').innerHTML=scene('day','intro');
+$('picA').innerHTML='<svg viewBox="790 470 380 262" role="img" aria-label="A mother and child behind a window fitted with a mesh screen, with a mosquito kept outside.">'+scene('day','story')+'<g transform="translate(1138 512) scale(.42)"><use href="#mq"/></g></svg>';
+$('picB').innerHTML='<svg viewBox="436 284 388 216" role="img" aria-label="A man with a cup of tea at an open balcony door.">'+scene('day','story2')+'</svg>';
+$('houseBox').innerHTML='<svg viewBox="150 96 1300 720" role="img" aria-label="A house with a balcony, a ventilator, a door and a window. Choose one to plan its screen."><defs><pattern id="meshMid" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#0B2A5B" fill-opacity=".22"/><path d="M5 0H0V5" fill="none" stroke="#0B2A5B" stroke-opacity=".7" stroke-width=".8"/></pattern></defs>'+scene('day','home')+'</svg>';
+
+/* ---------- views ---------- */
+var VIEWS=['home','plan','screens','compare','help','admin','track','policies'];
+function route(){var h=(location.hash||'#home').slice(1);if(VIEWS.indexOf(h)<0)h='home';
+  VIEWS.forEach(function(v){$(v).classList.toggle('on',v===h);});
+  document.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+
+/* ---------- home: the house ---------- */
+var ORDER=['window','door','balcony','ventilator'], cyc=0, cycT=0, touched=false;
+function lit(a){document.querySelectorAll('.op').forEach(function(o){o.classList.toggle('on',o.getAttribute('data-open')===a);});document.querySelectorAll('.pick').forEach(function(o){o.classList.toggle('on',o.getAttribute('data-open')===a);});}
+function goPlan(a){S.open=a;var u=$('bu').value;$('bw').value=fromCm(DEF[a][0],u);$('bh').value=fromCm(DEF[a][1],u);S.prod=defProd();S.more=false;drawBoard();location.hash='plan';}
+function drawPicks(){var box=$('picks');box.innerHTML='';ORDER.forEach(function(a){var b=el('button',{class:'pick',type:'button','data-open':a},T(APPS[a]));
+  b.addEventListener('mouseenter',function(){touched=true;lit(a);});b.addEventListener('focus',function(){touched=true;lit(a);});b.addEventListener('click',function(){goPlan(a);});box.appendChild(b);});}
+document.querySelectorAll('.op').forEach(function(o){var a=o.getAttribute('data-open');
+  o.addEventListener('mouseenter',function(){touched=true;lit(a);});o.addEventListener('click',function(){goPlan(a);});});
+function cycle(){if(touched)return;lit(ORDER[cyc%4]);cyc++;cycT=setTimeout(cycle,1900);}
+
+/* ---------- catalogue ---------- */
+var fA='all';
+function drawCatalog(){
+  var fb=$('fApp');fb.innerHTML='';[['all','All']].concat(ORDER.map(function(a){return [a,APPS[a]];})).forEach(function(o){
+    var c=el('button',{class:'chip',type:'button','aria-pressed':String(fA===o[0])},T(o[1]));c.addEventListener('click',function(){fA=o[0];drawCatalog();});fb.appendChild(c);});
+  var box=$('catalog');box.innerHTML='';
+  Object.keys(RANGES).forEach(function(r){
+    var list=P.filter(function(p){return p.r===r&&(fA==='all'||p.apps.indexOf(fA)>-1);});if(!list.length)return;
+    box.appendChild(el('div',{class:'rhead'},'<i class="dot '+RANGES[r].dot+'"></i><h3>'+T(RANGES[r].name+' range')+'</h3>'));
+    var g=el('div',{class:'cgrid'});
+    list.forEach(function(p){var b=el('button',{class:'ctile',type:'button'},tileArt(p)+'<b>'+p.name+'</b><span>'+priceTxt(p).replace(/<\/?small>/g,'')+'</span>');b.addEventListener('click',function(){openDlg(p);});g.appendChild(b);});
+    box.appendChild(g);});
+}
+function openDlg(p){
+  var st=statusTxt(p);
+  $('dlgBody').innerHTML='<div class="art">'+bigArt(p)+'</div><div class="body"><p class="muted" style="font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center"><i class="dot '+RANGES[p.r].dot+'"></i>'+RANGES[p.r].name+L(' range',' রেঞ্জ')+', '+p.code+'</p><h2>'+p.name+'</h2><p style="font-size:20px;font-weight:700">'+priceTxt(p)+'</p><ul>'+p.specs.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul><dl><dt>Suits</dt><dd>'+appList(p)+'</dd><dt>Installation</dt><dd>'+p.inst+'</dd>'+(st?'<dt>Availability</dt><dd>'+st+'</dd>':'')+'</dl><div><button class="btn" type="button" id="dlgPlan">Plan this screen</button></div></div>';
+  $('dlgPlan').addEventListener('click',function(){$('dlg').close();if(p.apps.indexOf(S.open)<0)S.open=p.apps[0];S.prod=p.id;S.more=true;drawBoard();location.hash='plan';});
+  $('dlg').showModal();
+}
+document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close();});});
+function drawCmp(){$('cmp').innerHTML='<thead><tr><th>Screen</th><th>Range</th><th>Indicative price</th><th>Mechanism</th><th>Suits</th><th>Installation</th><th>Availability</th></tr></thead><tbody>'+P.map(function(p){return '<tr><td><b>'+p.name+'</b></td><td>'+RANGES[p.r].name+'</td><td>'+inr(p.lo)+' – '+inr(p.hi)+' '+unitTxt(p)+'</td><td>'+p.mech+'</td><td>'+appList(p)+'</td><td>'+p.inst+'</td><td>'+(statusTxt(p)||T('At launch'))+'</td></tr>';}).join('')+'</tbody>';}
+
+/* ---------- planner ---------- */
+var S={open:'window',prod:'fixed',mesh:'black',frame:'silver',plan:[],more:false};
+var MESH={black:'#1b1e24',grey:'#7d8591',white:'#ffffff'};
+var DEF={window:[120,135],door:[90,210],balcony:[240,210],ventilator:[60,45]};
+function toFt(v,u){return u==='cm'?v/30.48:u==='in'?v/12:v;}
+function fromCm(v,u){return u==='cm'?v:u==='in'?+(v/2.54).toFixed(1):+(v/30.48).toFixed(2);}
+function suited(){return P.filter(function(p){return p.apps.indexOf(S.open)>-1;});}
+function top3(){var l=suited(),out=[];Object.keys(RANGES).forEach(function(r){var c=l.filter(function(p){return p.r===r&&p.t!=='roll';});var m=c.filter(function(p){return p.launch===1;})[0]||c[0];if(m)out.push(m);});return out;}
+function defProd(){var t=top3();return (t.filter(function(p){return p.r==='com';})[0]||t[0]||suited()[0]).id;}
+function dims(){var w=parseFloat($('bw').value),h=parseFloat($('bh').value),q=parseInt($('bq').value,10),u=$('bu').value;var ok=w>0&&h>0&&q>0;return {w:w,h:h,q:q||1,u:u,ok:ok,area:ok?toFt(w,u)*toFt(h,u):0};}
+function estimate(p,d){if(p.unit==='kit')return [p.lo*d.q,p.hi*d.q];return [p.lo*d.area*d.q,p.hi*d.area*d.q];}
+function drawBoard(){
+  var ob=$('bOpen');ob.innerHTML='';ORDER.forEach(function(a){var c=el('button',{class:'chip',type:'button','aria-pressed':String(S.open===a)},T(APPS[a]));
+    c.addEventListener('click',function(){S.open=a;var u=$('bu').value;$('bw').value=fromCm(DEF[a][0],u);$('bh').value=fromCm(DEF[a][1],u);S.prod=defProd();S.more=false;drawBoard();});ob.appendChild(c);});
+  var top=top3(), rest=suited().filter(function(p){return top.indexOf(p)<0;});
+  if(top.indexOf(byId(S.prod))<0)S.more=true;
+  var box=$('bTiles');box.innerHTML='';
+  (S.more?top.concat(rest):top).forEach(function(p){var st=statusTxt(p);
+    var b=el('button',{class:'tile',type:'button','aria-pressed':String(S.prod===p.id)},tileArt(p,S.mesh,S.frame)+'<b>'+p.name+'</b><small><i class="dot '+RANGES[p.r].dot+'" style="width:8px;height:8px"></i>'+inr(p.lo)+' – '+inr(p.hi)+(st?', '+st:'')+'</small>');
+    b.addEventListener('click',function(){S.prod=p.id;drawBoard();});box.appendChild(b);});
+  $('moreBtn').hidden=!rest.length;$('moreBtn').textContent=T(S.more?'Fewer options':'More options');
+  function sw(boxId,map,cur,set,word){var bx=$(boxId);bx.innerHTML='';Object.keys(map).forEach(function(k){var b=el('button',{class:'sw',type:'button','aria-pressed':String(cur===k),'aria-label':k+' '+word});b.style.background=map[k];b.addEventListener('click',function(){set(k);drawBoard();});bx.appendChild(b);});}
+  sw('bMesh',MESH,S.mesh,function(k){S.mesh=k;},'mesh');sw('bFrame',FRAMES,S.frame,function(k){S.frame=k;},'frame');
+  $('frameBox').style.visibility=(['roll','velcro','magnetic'].indexOf(byId(S.prod).k)>-1)?'hidden':'visible';
+  render();
+}
+$('moreBtn').addEventListener('click',function(){S.more=!S.more;if(!S.more&&top3().indexOf(byId(S.prod))<0)S.prod=defProd();drawBoard();});
+function render(){
+  var d=dims(),p=byId(S.prod),W=460,H=360,maxW=260,maxH=230,ar=d.ok?d.w/d.h:1,w=maxW,h=maxW/ar;if(h>maxH){h=maxH;w=maxH*ar;}w=Math.max(44,w);h=Math.max(44,h);
+  var x=(W-w)/2+16,y=(H-h)/2+8,s='',floor=S.open==='door'||S.open==='balcony';
+  if(floor)s+='<rect x="0" y="'+(y+h)+'" width="'+W+'" height="'+(H-y-h)+'" fill="#D9E5F2"/>';
+  s+='<rect x="'+(x-8)+'" y="'+(y-8)+'" width="'+(w+16)+'" height="'+(h+(floor?8:16))+'" fill="#fff" stroke="#0B2A5B" stroke-width="2.5"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#sky)"/>';
+  if(S.open==='balcony'){s+='<path d="M'+x+' '+(y+h*0.62)+'h'+w+'" stroke="#0B2A5B" stroke-opacity=".35" stroke-width="2"/>';for(var i=1;i<8;i++)s+='<line x1="'+(x+w*i/8)+'" y1="'+(y+h*0.62)+'" x2="'+(x+w*i/8)+'" y2="'+(y+h)+'" stroke="#0B2A5B" stroke-opacity=".3" stroke-width="2"/>';}
+  if(S.open==='ventilator'){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#5E7690"/>';var n=Math.max(3,Math.round(h/34));for(var j=0;j<n;j++){var ly=y+h*(j+.18)/n;s+='<path d="M'+(x+6)+' '+(ly+h*.5/n)+'L'+(x+14)+' '+ly+'H'+(x+w-6)+'L'+(x+w-14)+' '+(ly+h*.5/n)+'Z" fill="#E6F0F8" opacity=".9"/>';}}
+  s+=screenSVG(p.k,x,y,w,h,S.mesh,S.frame);
+  if(S.open==='window')s+='<rect x="'+(x-18)+'" y="'+(y+h+8)+'" width="'+(w+36)+'" height="7" fill="#0B2A5B"/>';
+  var lab=function(v){return d.ok?(+v.toFixed(2))+' '+(d.u==='in'?'in':d.u):'?';};
+  s+='<g stroke="#0B2A5B" stroke-width="1.4" fill="none"><path d="M'+x+' '+(y-26)+'h'+w+'M'+x+' '+(y-32)+'v12M'+(x+w)+' '+(y-32)+'v12"/><path d="M'+(x-32)+' '+y+'v'+h+'M'+(x-38)+' '+y+'h12M'+(x-38)+' '+(y+h)+'h12"/></g>';
+  s+='<g font-family="Nunito, sans-serif" font-weight="700" font-size="14" fill="#0B2A5B"><text x="'+(x+w/2)+'" y="'+(y-34)+'" text-anchor="middle">'+lab(d.w||0)+'</text><text transform="translate('+(x-40)+' '+(y+h/2)+') rotate(-90)" text-anchor="middle">'+lab(d.h||0)+'</text></g>';
+  $('draw').innerHTML=s;
+  if(!d.ok){$('eBig').textContent=T('Enter width and height');$('eSub').textContent='';return;}
+  var e=estimate(p,d),st=statusTxt(p),band=inr(p.lo)+' – '+inr(p.hi)+' '+unitTxt(p);
+  $('eBig').textContent=inr(e[0])+' – '+inr(e[1]);
+  $('eSub').textContent=p.name+', '+(p.unit==='kit'?L(d.q+' kit'+(d.q>1?'s':'')+' at '+band,d.q+'টি কিট, '+band):L(d.area.toFixed(1)+' sq. ft. × '+d.q+' at '+band,d.area.toFixed(1)+' sq. ft. × '+d.q+', '+band))+(st?L(' '+st+', price to be confirmed on enquiry.',' '+st+', দাম জিজ্ঞাসার পর জানানো হবে।'):'');
+}
+['bw','bh','bq'].forEach(function(id){$(id).addEventListener('input',render);});$('bu').addEventListener('change',render);
+function addCurrent(){var d=dims();if(!d.ok)return false;var p=byId(S.prod),e=estimate(p,d);
+  S.plan.push({open:APPS[S.open],name:p.name,q:d.q,size:d.w+' × '+d.h+' '+d.u,lo:e[0],hi:e[1]});drawPlan();return true;}
+function drawPlan(){var ul=$('planList');ul.innerHTML='';var lo=0,hi=0;
+  S.plan.forEach(function(it,i){lo+=it.lo;hi+=it.hi;var li=el('li',{},'<span><b>'+it.q+' × '+T(it.open)+'</b>, '+it.name+'<br><small>'+it.size+', '+inr(it.lo)+' – '+inr(it.hi)+'</small></span>');
+    var b=el('button',{class:'link',type:'button'},T('Remove'));b.addEventListener('click',function(){S.plan.splice(i,1);drawPlan();});li.appendChild(b);ul.appendChild(li);});
+  $('planBox').hidden=!S.plan.length;$('totalV').textContent=inr(lo)+' – '+inr(hi);}
+$('addPlan').addEventListener('click',addCurrent);
+$('bookBtn').addEventListener('click',function(){if(!S.plan.length&&!addCurrent())return;B.step=1;drawBook();$('book').showModal();});
+
+/* service area: assumption for the draft, Kolkata 700xxx and Durgapur 7132xx */
+function pinArea(v){if(/^700\d{3}$/.test(v))return 'Kolkata';if(/^7132\d{2}$/.test(v))return 'Durgapur';return null;}
+/* booking flow, simulated end to end: details, phone OTP, booking advance, confirmation */
+var ADVANCE=499; /* placeholder amount */
+var B={step:1,name:'',phone:'',pin:'',pay:'UPI',ref:''};
+function planLines(){return S.plan.map(function(it){return '• '+it.q+' × '+T(it.open)+', '+it.name+' ('+it.size+'): '+inr(it.lo)+' – '+inr(it.hi);}).join('\n');}
+function drawBook(){
+  var box=$('bookBody'),h='';
+  if(B.step<4)h+='<div class="prog"><i class="on"></i><i class="'+(B.step>1?'on':'')+'"></i><i class="'+(B.step>2?'on':'')+'"></i><span>'+B.step+' / 3</span></div>';
+  if(B.step===1){
+    h+='<h2>'+T('Request a measurement visit')+'</h2><div class="field"><label for="rn">'+T('Name')+'</label><input id="rn" autocomplete="name"></div><div class="field"><label for="rp">'+T('Phone')+'</label><input id="rp" type="tel" inputmode="tel" autocomplete="tel"></div><div class="field"><label for="rc">PIN code</label><input id="rc" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div><div id="pinMsg"></div><label class="agree"><input type="checkbox" id="ag"><span>'+L('I agree to the <a href="#policies" data-pol>Terms and conditions</a> and the <a href="#policies" data-pol>Privacy policy</a>.','আমি <a href="#policies" data-pol>শর্তাবলি</a> ও <a href="#policies" data-pol>গোপনীয়তা নীতি</a> মেনে নিচ্ছি।')+'</span></label><div><button class="btn" type="button" id="b1">'+T('Send OTP')+'</button></div><div id="bErr"></div>';
+  }else if(B.step===2){
+    h+='<h2>'+T('Verify your phone')+'</h2><p class="muted">'+L('We sent a 4-digit code to ','')+'<b></b>'+L('.',' নম্বরে ৪ সংখ্যার কোড পাঠানো হয়েছে।')+'</p><input id="otp" class="otp" inputmode="numeric" maxlength="4" aria-label="OTP" style="min-height:54px;border:1.5px solid var(--line);border-radius:12px"><p class="msg">'+T('Review draft: no SMS is sent, enter any 4 digits.')+'</p><div class="acts" style="margin-top:0"><button class="btn" type="button" id="b2">'+T('Verify')+'</button><button class="link" type="button" id="b2b">'+T('Change number')+'</button></div><div id="bErr"></div>';
+  }else if(B.step===3){
+    h+='<h2>'+T('Pay the booking advance')+'</h2><p><span class="amt">'+inr(ADVANCE)+'</span><span class="ph">'+T('placeholder amount')+'</span></p><p class="muted" style="font-size:14.5px">'+T('The advance is adjusted in your final bill. You pay the balance after our team confirms the measurement and the price.')+'</p><div class="chips" id="payM"></div><p class="msg">'+T('Review draft: no payment is taken.')+'</p><div><button class="btn" type="button" id="b3">'+L('Pay '+inr(ADVANCE),inr(ADVANCE)+' দিন')+'</button></div>';
+  }else{
+    h+='<h2>'+T('Booking confirmed')+'</h2><p class="muted">'+T('Booking reference')+' <b style="color:var(--navy)">'+B.ref+'</b></p><pre id="sum"></pre><ol class="next"><li>'+T('Our team calls you to fix the visit time.')+'</li><li>'+T('They measure the opening and confirm the final price.')+'</li><li>'+T('You pay the balance, then the screen is made and installed.')+'</li></ol><div class="acts" style="margin-top:0"><button class="btn" type="button" id="b4">'+T('Done')+'</button><a class="link" href="#admin" id="b4a" style="display:inline-flex;align-items:center">'+T('See this order in the team view')+'</a></div>';
+  }
+  box.innerHTML=h;
+  if(B.step===1){$('rn').value=B.name;$('rp').value=B.phone;$('rc').value=B.pin;
+    var pm=function(){var v=$('rc').value.trim(),m=$('pinMsg');m.innerHTML='';if(!/^\d{6}$/.test(v))return;var a=pinArea(v);
+      m.appendChild(el('p',{class:'msg '+(a?'ok':'warn')},a?L('We cover '+a+'. A local team can visit to confirm your measurements.','আমরা '+(a==='Kolkata'?'কলকাতায়':'দুর্গাপুরে')+' সার্ভিস দিই। স্থানীয় টিম এসে আপনার মাপ মিলিয়ে নেবে।'):L('We do not have a local team at this PIN code yet. [What these customers are offered is still to be decided.]','এই PIN code-এ এখনও আমাদের স্থানীয় টিম নেই। [এই গ্রাহকদের কী দেওয়া হবে তা এখনও ঠিক হয়নি।]')));};
+    $('rc').addEventListener('input',pm);pm();$('ag').checked=!!B.agree;box.querySelectorAll('[data-pol]').forEach(function(l){l.addEventListener('click',function(){$('book').close();});});
+    $('b1').addEventListener('click',function(){var n=$('rn').value.trim(),ph=$('rp').value.trim(),pc=$('rc').value.trim(),e=$('bErr');e.innerHTML='';
+      if(!n||!/^[0-9+ ]{10,14}$/.test(ph)||!/^\d{6}$/.test(pc)){e.appendChild(el('p',{class:'msg warn'},L('Enter your name, a 10-digit phone number and a 6-digit PIN code.','আপনার নাম, ১০ সংখ্যার ফোন নম্বর ও ৬ সংখ্যার PIN code লিখুন।')));return;}
+      if(!$('ag').checked){e.appendChild(el('p',{class:'msg warn'},L('Tick the box to agree to the terms before you continue.','এগোনোর আগে শর্তাবলি মেনে নেওয়ার বক্সে টিক দিন।')));return;}
+      if(!pinArea(pc))return;
+      B.agree=true;
+      B.name=n;B.phone=ph;B.pin=pc;B.step=2;drawBook();});
+  }else if(B.step===2){box.querySelector('p b').textContent=B.phone;$('otp').focus();
+    $('b2').addEventListener('click',function(){if(!/^\d{4}$/.test($('otp').value.trim())){$('bErr').innerHTML='';$('bErr').appendChild(el('p',{class:'msg warn'},L('Enter the 4-digit code.','৪ সংখ্যার কোডটি লিখুন।')));return;}B.step=3;drawBook();});
+    $('b2b').addEventListener('click',function(){B.step=1;drawBook();});
+  }else if(B.step===3){var pmb=$('payM');['UPI','Card','Net banking'].forEach(function(m){var c=el('button',{class:'chip',type:'button','aria-pressed':String(B.pay===m)},T(m));c.addEventListener('click',function(){B.pay=m;drawBook();});pmb.appendChild(c);});
+    $('b3').addEventListener('click',function(){B.ref='MIKI-'+String(Math.floor(1060+Math.random()*900));var lo=0,hi=0;S.plan.forEach(function(it){lo+=it.lo;hi+=it.hi;});ORD.unshift({ref:B.ref,name:B.name,area:pinArea(B.pin),pin:B.pin,items:S.plan.map(function(it){return it.q+' × '+it.open+', '+it.name;}).join('; '),lo:lo,hi:hi,adv:ADVANCE,stage:0,sup:'',isNew:true,phone:B.phone.replace(/\s/g,'')});drawAdmin();B.step=4;drawBook();});
+  }else{$('sum').textContent=B.name+', '+B.phone+', PIN '+B.pin+'\n'+planLines()+'\n'+L('Estimated total: ','আনুমানিক মোট: ')+$('totalV').textContent+'\n'+L('Advance paid: ','অগ্রিম দেওয়া হয়েছে: ')+inr(ADVANCE)+' ('+T(B.pay)+L(', simulated)',', নমুনা)');
+    $('b4').addEventListener('click',function(){$('book').close();});$('b4a').addEventListener('click',function(){$('book').close();});}
+}
+
+/* ---------- team view (simulated back office) ---------- */
+var STAGES=['New','Visit scheduled','Measured, price confirmed','Sent to supplier','In production','Dispatched','Installed'];
+var SUPPLIERS=['Supplier A, Hyderabad','Supplier B, Hyderabad','Supplier C, Bengaluru'];
+var ORD=[
+ {ref:'MIKI-1058',name:'N. Saha',area:'Durgapur',pin:'713216',items:'1 × Window, Roller screens',lo:3800,hi:6600,adv:499,stage:0,sup:''},
+ {ref:'MIKI-1056',name:'A. Khan',area:'Kolkata',pin:'700017',items:'2 × Ventilator, Velcro screens',lo:520,hi:870,adv:499,stage:1,sup:''},
+ {ref:'MIKI-1053',name:'T. Mitra',area:'Kolkata',pin:'700064',items:'1 × Door, Hinged screens',lo:3700,hi:6100,adv:499,stage:2,sup:''},
+ {ref:'MIKI-1051',name:'M. Roy',area:'Durgapur',pin:'713205',items:'3 × Window, Fixed-frame screens',lo:7300,hi:12600,adv:499,stage:3,sup:SUPPLIERS[0]},
+ {ref:'MIKI-1047',name:'R. Ghosh',area:'Kolkata',pin:'700091',items:'1 × Balcony, Pleated screens',lo:13600,hi:24400,adv:499,stage:4,sup:SUPPLIERS[1],phone:'9000000001'},
+ {ref:'MIKI-1042',name:'S. Das',area:'Kolkata',pin:'700029',items:'2 × Window, Sliding screens',lo:9800,hi:17900,adv:499,stage:6,sup:SUPPLIERS[0]}
+];
+function drawAdmin(){
+  var st=$('aStages');st.innerHTML='';
+  STAGES.forEach(function(n,i){var c=ORD.filter(function(o){return o.stage===i;}).length;st.appendChild(el('div',{class:'stage'+(c?' has':'')},'<b>'+c+'</b><span>'+n+'</span>'));});
+  var lo=0,hi=0,adv=0;ORD.forEach(function(o){lo+=o.lo;hi+=o.hi;adv+=o.adv;});
+  $('aTotals').textContent=ORD.length+' orders, estimated value '+inr(lo)+' – '+inr(hi)+', advance collected '+inr(adv)+'.';
+  var t=$('aTable');t.innerHTML='<thead><tr><th>Booking</th><th>Customer</th><th>Order</th><th>Estimate</th><th>Stage</th><th>Supplier</th><th>Local team</th><th></th></tr></thead>';
+  var tb=document.createElement('tbody');
+  ORD.forEach(function(o){var tr=document.createElement('tr');
+    function td(h){var d=document.createElement('td');if(h!=null)d.innerHTML=h;tr.appendChild(d);return d;}
+    td('<b>'+o.ref+'</b>'+(o.isNew?'<br><span class="ph" style="margin:0">from this visit</span>':''));
+    var c=td();c.textContent=o.name;c.appendChild(el('br'));c.appendChild(el('small',{class:'muted'},o.area+', '+o.pin));
+    td().textContent=o.items;td(inr(o.lo)+' – '+inr(o.hi)+'<br><small class="muted">advance '+inr(o.adv)+'</small>');
+    td('<span class="pill s'+o.stage+'">'+STAGES[o.stage]+'</span>');
+    var sd=td(),sel=el('select',{'aria-label':'Supplier for '+o.ref});sel.appendChild(el('option',{value:''},'Not assigned'));
+    SUPPLIERS.forEach(function(n){var op=el('option',{value:n},n);if(o.sup===n)op.selected=true;sel.appendChild(op);});
+    sel.disabled=o.stage<2||o.stage>3;sel.addEventListener('change',function(){o.sup=sel.value;drawAdmin();});sd.appendChild(sel);
+    td(o.area+' team');
+    var ad=td();if(o.stage<6){var need=o.stage===2&&!o.sup,b=el('button',{class:'btn line',type:'button',style:'min-height:44px;padding:0 16px;font-size:13px;white-space:nowrap'},need?'Assign a supplier first':'Move to: '+STAGES[o.stage+1]);b.disabled=need;if(need)b.style.opacity='.5';
+      b.addEventListener('click',function(){o.stage++;drawAdmin();});ad.appendChild(b);}
+    tb.appendChild(tr);});
+  t.appendChild(tb);
+}
+
+/* ---------- track my order (simulated): phone number + OTP, no login ---------- */
+var CSTAGES=['Booked','Visit scheduled','Price confirmed','Being made','On its way','Installed'], CMAP=[0,1,2,3,3,4,5];
+var TR={step:1,phone:''};
+function drawTrack(){
+  var box=$('trackBody'),h='';
+  if(TR.step===1)h='<p class="muted">'+T('Enter the phone number you booked with.')+'</p><div class="field" style="max-width:280px"><label for="tp">'+T('Phone')+'</label><input id="tp" type="tel" inputmode="tel" autocomplete="tel"></div><p class="msg">'+T('Review draft: enter 9000000001 to see a sample order, or the number you used for a booking in this visit.')+'</p><div><button class="btn" type="button" id="t1">'+T('Send OTP')+'</button></div>';
+  else if(TR.step===2)h='<p class="muted">'+L('We sent a 4-digit code to ','')+'<b></b>'+L('.',' নম্বরে ৪ সংখ্যার কোড পাঠানো হয়েছে।')+'</p><input id="totp" class="otp" inputmode="numeric" maxlength="4" aria-label="OTP" style="min-height:54px;border:1.5px solid var(--line);border-radius:12px"><p class="msg">'+T('Review draft: no SMS is sent, enter any 4 digits.')+'</p><div><button class="btn" type="button" id="t2">'+T('Verify')+'</button></div>';
+  else{var mine=ORD.filter(function(o){return o.phone===TR.phone;});
+    if(!mine.length)h='<p class="msg warn">'+T('No orders found for this number.')+'</p>';
+    mine.forEach(function(o){var cs=CMAP[o.stage];h+='<div class="tcard"><p style="font-weight:700;font-size:18px">'+o.ref+'</p><p class="muted" style="font-size:14.5px">'+o.items+'</p><ol class="tsteps">'+CSTAGES.map(function(n,i){return '<li class="'+(i<cs?'done':i===cs?'now':'')+'"><i></i><span>'+T(n)+'</span></li>';}).join('')+'</ol></div>';});
+    h+='<div><button class="link" type="button" id="t3">'+T('Use another number')+'</button></div>';}
+  box.innerHTML=h;
+  if(TR.step===1){$('tp').value=TR.phone;$('t1').addEventListener('click',function(){var v=$('tp').value.replace(/\s/g,'');if(!/^[0-9+]{10,13}$/.test(v))return;TR.phone=v;TR.step=2;drawTrack();});}
+  else if(TR.step===2){box.querySelector('p b').textContent=TR.phone;$('t2').addEventListener('click',function(){if(!/^\d{4}$/.test($('totp').value.trim()))return;TR.step=3;drawTrack();});}
+  else $('t3').addEventListener('click',function(){TR.step=1;drawTrack();});
+}
+
+function redraw(){document.documentElement.lang=lang;$('langBtn').textContent=lang==='bn'?'English':'বাংলা';drawPicks();drawCatalog();drawCmp();drawBoard();drawPlan();drawAdmin();drawTrack();translateDOM();}
+$('langBtn').addEventListener('click',function(){lang=lang==='bn'?'en':'bn';try{localStorage.setItem('mikiLang',lang);}catch(e){}redraw();});
+$('seeHow').addEventListener('click',function(){$('howSec').scrollIntoView({behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'});});
+redraw();route();
+if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))cycle();
+
+/* ---------- intro animation ---------- */
+var D=6.8, intro=$('intro'), raf=0, t0=0;
+var cam=$('cam'),mosq=$('mosq'),f1=$('f1'),f2=$('f2'),ring=$('ring'),panel=$('panel'),cover=$('cover'),white=$('white'),letters=$('letters'),house=$('house'),tag=$('tag'),
+    dots=[[$('dot1'),740,268,5.45],[$('dot2'),1060,268,5.57],[$('dot3'),1190,268,5.69]];
+function seg(t,a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)));}
+function lerp(a,b,p){return a+(b-a)*p;}
+function io(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;}
+function out(p){return 1-Math.pow(1-p,3);}
+function back(p){var c=1.9;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);}
+function put(g,x,y,s,o,flap){g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+s.toFixed(3)+')');g.setAttribute('opacity',o.toFixed(3));
+  var w=g.querySelector('use');w.setAttribute('transform','');}
+function frame(t){
+  /* camera: whole house at dusk, then a slow push in to the lit window */
+  var k=lerp(1,3.4,io(seg(t,1.0,2.9)));
+  cam.setAttribute('transform','translate('+(800-980*lerp(.816,1,(k-1)/2.4)*k).toFixed(1)+' '+(430-595*lerp(.756,1,(k-1)/2.4)*k).toFixed(1)+') scale('+k.toFixed(4)+')');
+  /* lead mosquito */
+  var x,y,s,o=1;
+  if(t<3.35){var p=seg(t,.2,3.35),e=io(p);x=lerp(1500,1070,e)+Math.sin(t*7)*28*(1-p);y=lerp(300,552,e)+Math.cos(t*11)*20*(1-p);s=lerp(.6,.42,e);o=seg(t,0,.3);}
+  else{var q=seg(t,3.35,4.15),e2=out(q);x=lerp(1070,1190,e2)+Math.sin(t*16)*5*q;y=lerp(552,500,e2)+Math.cos(t*19)*5*q;s=lerp(.42,.2,e2);o=1-seg(t,3.8,4.15);}
+  put(mosq,x,y,s,o);
+  /* two followers that turn away when the screen closes */
+  [[f1,72,-46,.3,0],[f2,122,40,.26,1.7],[$('f3'),40,72,.33,3.1],[$('f4'),138,-8,.23,4.4]].forEach(function(f){var fx,fy,fo;
+    if(t<3.45){var p2=seg(t,.2,3.0),e3=io(p2);fx=lerp(1400,1070,e3)+f[1]+Math.sin(t*8+f[4])*(8+22*(1-p2));fy=lerp(300,552,e3)+f[2]+Math.cos(t*12+f[4])*(6+14*(1-p2));fo=seg(t,.1,.5);}
+    else{var q2=seg(t,3.45,4.2),oq=out(q2);fx=lerp(1070+f[1]+Math.sin(3.45*8+f[4])*8,1150+f[1]*.9,oq);fy=lerp(552+f[2]+Math.cos(3.45*12+f[4])*6,470+f[2]*.4,oq);fo=1-seg(t,3.75,4.2);}
+    put(f[0],fx,fy,f[3],fo);});
+  /* screen slides shut, bump */
+  var px=lerp(-266,0,out(seg(t,2.75,3.2)));if(t>3.35&&t<3.65)px+=Math.sin((t-3.35)*70)*1.4*(1-seg(t,3.35,3.65));
+  panel.setAttribute('transform','translate('+px.toFixed(2)+' 0)');
+  var r=seg(t,3.35,3.8);ring.setAttribute('r',lerp(3,26,out(r)).toFixed(1));ring.setAttribute('opacity',(t<3.35?0:1-r).toFixed(3));
+  /* mesh grows to fill the frame, then settles into the letters */
+  var c=io(seg(t,4.1,4.8));cover.setAttribute('x',lerp(358,-2400,c));cover.setAttribute('y',lerp(175,-3000,c));cover.setAttribute('width',lerp(884,6400,c));cover.setAttribute('height',lerp(510,6900,c));
+  cover.setAttribute('opacity',(seg(t,4.1,4.4)*(1-io(seg(t,4.9,5.6)))).toFixed(3));
+  var on=t>=4.8?1:0;white.setAttribute('opacity',on);letters.setAttribute('opacity',on);
+  dots.forEach(function(d){var kk=seg(t,d[3],d[3]+.38),sc=kk<=0?0:back(kk);d[0].setAttribute('transform','translate('+d[1]+' '+d[2]+') scale('+sc.toFixed(3)+')');});
+  var h=out(seg(t,5.75,6.15));house.setAttribute('transform','translate(360 '+(330+lerp(30,0,h)).toFixed(1)+')');house.setAttribute('opacity',h.toFixed(3));
+  var g=out(seg(t,5.95,6.45));tag.setAttribute('transform','translate(0 '+lerp(14,0,g).toFixed(1)+')');tag.setAttribute('opacity',g.toFixed(3));
+}
+function endIntro(){cancelAnimationFrame(raf);raf=0;intro.style.opacity='0';setTimeout(function(){intro.classList.remove('on');intro.style.opacity='';},700);}
+function tick(now){var t=(now-t0)/1000;if(t>=D+0.9){endIntro();return;}frame(Math.min(t,D));raf=requestAnimationFrame(tick);}
+function playIntro(){intro.classList.add('on');intro.style.opacity='1';frame(0);t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
+$('skipIntro').addEventListener('click',endIntro);
+intro.addEventListener('click',function(e){if(e.target!==$('skipIntro'))endIntro();});
+$('replayIntro').addEventListener('click',playIntro);
+window.__frame=frame;
+playIntro();
+})();
+</script>
+</body>
+</html>
