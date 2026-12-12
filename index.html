@@ -191,6 +191,7 @@ h1{font-weight:900;letter-spacing:0} h2{font-weight:800} h3{font-weight:800}
 .step3 h3{font-size:19px} .step3 p{color:var(--muted);margin-top:8px;font-size:16px;line-height:1.5}
 .why{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:18px;font-weight:800;color:var(--navy)}.why li{display:flex;gap:12px;align-items:flex-start}.why li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange);flex:none;margin-top:8px}.why li:nth-child(1)::before{background:var(--green)}.why li:nth-child(2)::before{background:var(--yellow)}.why li:nth-child(4)::before{background:var(--navy)}
 .mini{list-style:none;counter-reset:m;margin:16px 0 0;padding:14px 16px;background:#fff;border-radius:18px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:800;color:var(--navy)}.mini li{counter-increment:m;display:flex;align-items:center;gap:8px}.mini li::before{content:counter(m);width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}.mini li:nth-child(1)::before{background:#2E9E36}.mini li:nth-child(2)::before{background:#C99A00}.mini li:nth-child(3)::before{background:#F47A0C}
+.serve{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:8px 16px;border-radius:999px;background:#fff;font-size:15px;font-weight:800;color:var(--navy)}
 footer{border-top:0;background:#E7E3D4;padding-top:28px}
 @media (max-width:860px){.split,.split.rev,.steps3{grid-template-columns:1fr}.band{padding:52px 0;margin-top:52px}.split.rev .pic{order:2}}
 </style>
@@ -248,6 +249,7 @@ footer{border-top:0;background:#E7E3D4;padding-top:28px}
 <main>
 <section class="view" id="home"><div class="wrap">
   <h1>Where do you need a screen?</h1>
+  <p class="serve"><i class="dot g"></i><span>Now serving Kolkata, Medinipur and Durgapur</span></p>
   <div class="house" id="houseBox"></div>
   <div class="picks" id="picks"></div>
   <p class="hint muted">Tap an opening to plan its screen.</p>
@@ -328,7 +330,7 @@ footer{border-top:0;background:#E7E3D4;padding-top:28px}
 <section class="view" id="help"><div class="wrap">
   <h2>Help and support</h2>
   <div class="help">
-    <div><h3>Find an installer</h3><p>Measurement and installation visits are planned for Kolkata first, with Durgapur to follow.</p><p class="tbc">Service areas and partner list to be confirmed</p></div>
+    <div><h3>Find an installer</h3><p>Measurement and installation visits are available in Kolkata, Medinipur and Durgapur for now.</p><p class="tbc">Service areas and partner list to be confirmed</p></div>
     <div><h3>Warranty</h3><p>Mesh and material warranty and installation workmanship warranty are stated separately for each product.</p><p class="tbc">Terms to be confirmed with suppliers</p></div>
     <div><h3>Maintenance</h3><p>Cleaning method, repair and replacement mesh for each screen type.</p><p class="tbc">Content to be written once products are finalised</p></div>
     <div><h3>Suppliers and fabricators</h3><p>Mesh, frame and mechanism suppliers, and workshops that fabricate to size.</p></div>
@@ -423,7 +425,7 @@ var BN={
 "Request a measurement visit":"মাপ নেওয়ার ভিজিট বুক করুন","Name":"নাম","Phone":"ফোন","Send request":"অনুরোধ পাঠান",
 "Request summary":"অনুরোধের সারাংশ","Review draft: nothing has been sent. On the live site this goes to the MIKI team.":"রিভিউ খসড়া: কিছুই পাঠানো হয়নি। আসল সাইটে এটি MIKI টিমের কাছে যাবে।",
 "Service, warranty and care":"সার্ভিস, ওয়ারেন্টি ও যত্ন",
-"Find an installer":"ইনস্টলার খুঁজুন","Measurement and installation visits are planned for Kolkata first, with Durgapur to follow.":"মাপ নেওয়া ও ইনস্টলেশনের ভিজিট প্রথমে কলকাতায় শুরু হবে, এরপর দুর্গাপুরে।",
+"Find an installer":"ইনস্টলার খুঁজুন","Measurement and installation visits are available in Kolkata, Medinipur and Durgapur for now.":"মাপ নেওয়া ও ইনস্টলেশনের ভিজিট আপাতত কলকাতা, মেদিনীপুর ও দুর্গাপুরে পাওয়া যাচ্ছে।",
 "Service areas and partner list to be confirmed":"সার্ভিস এলাকা ও পার্টনারের তালিকা পরে ঠিক হবে",
 "Mesh and material warranty and installation workmanship warranty are stated separately for each product.":"প্রতিটি প্রোডাক্টের জন্য জাল ও মালপত্রের ওয়ারেন্টি এবং ইনস্টলেশনের কাজের ওয়ারেন্টি আলাদা করে জানানো হবে।",
 "Terms to be confirmed with suppliers":"শর্তগুলো সাপ্লায়ারদের সঙ্গে ঠিক করা বাকি",
@@ -492,7 +494,7 @@ var BN={
 "Pick a window, door, balcony or ventilator, enter the size and see an estimate.":"জানালা, দরজা, বারান্দা বা ভেন্টিলেটর বেছে নিন, মাপ লিখুন, আনুমানিক দাম দেখুন।",
 "We visit and confirm the price":"আমরা এসে দাম নিশ্চিত করি","Our local team measures the opening and gives you the final price.":"আমাদের স্থানীয় টিম মাপ নিয়ে চূড়ান্ত দাম জানায়।",
 "We make it and fit it":"আমরা তৈরি করে লাগিয়ে দিই","Your screen is made to size and installed at your home.":"আপনার স্ক্রিন মাপ অনুযায়ী তৈরি হয়ে আপনার বাড়িতে লাগানো হয়।",
-"Why MIKI":"কেন MIKI","See how it works":"কীভাবে কাজ হয় দেখুন","Estimate now":"এখন আনুমানিক দাম","A unique way to get a high-quality mosquito screen: plan it online, see the price, and have it fitted at home.":"উন্নত মানের মশারোধী স্ক্রিন পাওয়ার এক অনন্য উপায়: অনলাইনে প্ল্যান করুন, দাম দেখুন, আর বাড়িতে লাগিয়ে নিন।","Coils and sprays last one night. A screen is fitted once and works every day, with the windows open.":"কয়েল আর স্প্রে এক রাতের জন্য। স্ক্রিন একবার লাগালে রোজ কাজ করে, জানালা খোলা রেখেই।",
+"Why MIKI":"কেন MIKI","Now serving Kolkata, Medinipur and Durgapur":"আপাতত কলকাতা, মেদিনীপুর ও দুর্গাপুরে সার্ভিস চালু","See how it works":"কীভাবে কাজ হয় দেখুন","Estimate now":"এখন আনুমানিক দাম","A unique way to get a high-quality mosquito screen: plan it online, see the price, and have it fitted at home.":"উন্নত মানের মশারোধী স্ক্রিন পাওয়ার এক অনন্য উপায়: অনলাইনে প্ল্যান করুন, দাম দেখুন, আর বাড়িতে লাগিয়ে নিন।","Coils and sprays last one night. A screen is fitted once and works every day, with the windows open.":"কয়েল আর স্প্রে এক রাতের জন্য। স্ক্রিন একবার লাগালে রোজ কাজ করে, জানালা খোলা রেখেই।",
 "See your price online before anyone visits":"কেউ আসার আগেই অনলাইনে দাম দেখে নিন","Made to the size of your opening":"আপনার জানালা-দরজার মাপ অনুযায়ী তৈরি","Measured and fitted by our local team":"আমাদের স্থানীয় টিম মাপ নেয় ও লাগিয়ে দেয়","Book with your phone number, and track the order to your door":"ফোন নম্বর দিয়ে বুক করুন, আর অর্ডার বাড়ি পৌঁছানো পর্যন্ত ট্র্যাক করুন",
 "Replay intro animation":"ইন্ট্রো অ্যানিমেশন আবার দেখুন","Skip intro":"ইন্ট্রো বাদ দিন","drawing is illustrative":"ছবিটি শুধু বোঝানোর জন্য"
 };
@@ -775,8 +777,8 @@ function drawPlan(){var ul=$('planList');ul.innerHTML='';var lo=0,hi=0;
 $('addPlan').addEventListener('click',addCurrent);
 $('bookBtn').addEventListener('click',function(){if(!S.plan.length&&!addCurrent())return;B.step=1;drawBook();$('book').showModal();});
 
-/* service area: assumption for the draft, Kolkata 700xxx and Durgapur 7132xx */
-function pinArea(v){if(/^700\d{3}$/.test(v))return 'Kolkata';if(/^7132\d{2}$/.test(v))return 'Durgapur';return null;}
+/* service area: assumption for the draft, Kolkata 700xxx, Medinipur 721xxx and Durgapur 7132xx */
+function pinArea(v){if(/^700\d{3}$/.test(v))return 'Kolkata';if(/^721\d{3}$/.test(v))return 'Medinipur';if(/^7132\d{2}$/.test(v))return 'Durgapur';return null;}
 /* booking flow, simulated end to end: details, phone OTP, booking advance, confirmation */
 var ADVANCE=499; /* placeholder amount */
 var B={step:1,name:'',phone:'',pin:'',pay:'UPI',ref:''};
@@ -796,7 +798,7 @@ function drawBook(){
   box.innerHTML=h;
   if(B.step===1){$('rn').value=B.name;$('rp').value=B.phone;$('rc').value=B.pin;
     var pm=function(){var v=$('rc').value.trim(),m=$('pinMsg');m.innerHTML='';if(!/^\d{6}$/.test(v))return;var a=pinArea(v);
-      m.appendChild(el('p',{class:'msg '+(a?'ok':'warn')},a?L('We cover '+a+'. A local team can visit to confirm your measurements.','আমরা '+(a==='Kolkata'?'কলকাতায়':'দুর্গাপুরে')+' সার্ভিস দিই। স্থানীয় টিম এসে আপনার মাপ মিলিয়ে নেবে।'):L('We do not have a local team at this PIN code yet. [What these customers are offered is still to be decided.]','এই PIN code-এ এখনও আমাদের স্থানীয় টিম নেই। [এই গ্রাহকদের কী দেওয়া হবে তা এখনও ঠিক হয়নি।]')));};
+      m.appendChild(el('p',{class:'msg '+(a?'ok':'warn')},a?L('We cover '+a+'. A local team can visit to confirm your measurements.','আমরা '+({Kolkata:'কলকাতায়',Medinipur:'মেদিনীপুরে',Durgapur:'দুর্গাপুরে'}[a])+' সার্ভিস দিই। স্থানীয় টিম এসে আপনার মাপ মিলিয়ে নেবে।'):L('We do not have a local team at this PIN code yet. [What these customers are offered is still to be decided.]','এই PIN code-এ এখনও আমাদের স্থানীয় টিম নেই। [এই গ্রাহকদের কী দেওয়া হবে তা এখনও ঠিক হয়নি।]')));};
     $('rc').addEventListener('input',pm);pm();$('ag').checked=!!B.agree;box.querySelectorAll('[data-pol]').forEach(function(l){l.addEventListener('click',function(){$('book').close();});});
     $('b1').addEventListener('click',function(){var n=$('rn').value.trim(),ph=$('rp').value.trim(),pc=$('rc').value.trim(),e=$('bErr');e.innerHTML='';
       if(!n||!/^[0-9+ ]{10,14}$/.test(ph)||!/^\d{6}$/.test(pc)){e.appendChild(el('p',{class:'msg warn'},L('Enter your name, a 10-digit phone number and a 6-digit PIN code.','আপনার নাম, ১০ সংখ্যার ফোন নম্বর ও ৬ সংখ্যার PIN code লিখুন।')));return;}
@@ -820,7 +822,7 @@ var ORD=[
  {ref:'MIKI-1058',name:'N. Saha',area:'Durgapur',pin:'713216',items:'1 × Window, Roller screens',lo:3800,hi:6600,adv:499,stage:0,sup:''},
  {ref:'MIKI-1056',name:'A. Khan',area:'Kolkata',pin:'700017',items:'2 × Ventilator, Velcro screens',lo:520,hi:870,adv:499,stage:1,sup:''},
  {ref:'MIKI-1053',name:'T. Mitra',area:'Kolkata',pin:'700064',items:'1 × Door, Hinged screens',lo:3700,hi:6100,adv:499,stage:2,sup:''},
- {ref:'MIKI-1051',name:'M. Roy',area:'Durgapur',pin:'713205',items:'3 × Window, Fixed-frame screens',lo:7300,hi:12600,adv:499,stage:3,sup:SUPPLIERS[0]},
+ {ref:'MIKI-1051',name:'M. Roy',area:'Medinipur',pin:'721101',items:'3 × Window, Fixed-frame screens',lo:7300,hi:12600,adv:499,stage:3,sup:SUPPLIERS[0]},
  {ref:'MIKI-1047',name:'R. Ghosh',area:'Kolkata',pin:'700091',items:'1 × Balcony, Pleated screens',lo:13600,hi:24400,adv:499,stage:4,sup:SUPPLIERS[1],phone:'9000000001'},
  {ref:'MIKI-1042',name:'S. Das',area:'Kolkata',pin:'700029',items:'2 × Window, Sliding screens',lo:9800,hi:17900,adv:499,stage:6,sup:SUPPLIERS[0]}
 ];
