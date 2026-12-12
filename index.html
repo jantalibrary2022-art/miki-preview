@@ -624,6 +624,16 @@ function scene(th,mode){
        +face('#CF946A',14.2,15.2)
        +'<path d="M-15.2 0C-18 -24 18 -24 15.2 0C13 -8 8 -11 3 -9.5C-3 -13 -12 -9 -15.2 0Z" fill="'+H+'"/><path d="M-3 -18q4 -6 9 -3" fill="none" stroke="'+H+'" stroke-width="3" stroke-linecap="round"/>'
        +eyes(1.8)+'<path d="M-5.2 7.6q5.2 6.4 10.4 0Z" fill="#7A3326"/><path d="M-3.4 9.6q3.4 2.6 6.8 0" fill="#F4B6A6"/>';
+    }else if(t==='dog'){
+      var dc='#E3A64B',dl='#F4CF8A',dd='#B97A2A';
+      g+='<path d="M15 -8q14 -2 15 -18" fill="none" stroke="'+dc+'" stroke-width="5.5" stroke-linecap="round"/>'
+       +'<path d="M-18 0C-21 -30 -13 -46 0 -46C13 -46 21 -30 18 0Z" fill="'+dc+'"/><ellipse cx="0" cy="-19" rx="8.5" ry="15" fill="'+dl+'"/>'
+       +'<rect x="-12" y="-20" width="8" height="20" rx="3.5" fill="'+dd+'"/><rect x="4" y="-20" width="8" height="20" rx="3.5" fill="'+dd+'"/><ellipse cx="-8" cy="-1" rx="5.5" ry="3.2" fill="'+dl+'"/><ellipse cx="8" cy="-1" rx="5.5" ry="3.2" fill="'+dl+'"/>'
+       +'<ellipse cx="-13.5" cy="-55" rx="5.5" ry="11" fill="'+dd+'" transform="rotate(14 -13.5 -55)"/><ellipse cx="13.5" cy="-55" rx="5.5" ry="11" fill="'+dd+'" transform="rotate(-14 13.5 -55)"/>'
+       +'<circle cx="0" cy="-58" r="14.5" fill="'+dc+'"/><ellipse cx="0" cy="-51.5" rx="7.6" ry="6" fill="'+dl+'"/><ellipse cx="0" cy="-54.5" rx="2.9" ry="2.2" fill="'+H+'"/>'
+       +'<path d="M0 -52.4v2.6M-3.4 -48.6q3.4 2.8 6.8 0" fill="none" stroke="'+H+'" stroke-width="1.2" stroke-linecap="round"/><path d="M-1.8 -47.6h3.6v2.4a1.8 1.8 0 0 1 -3.6 0z" fill="#E8798A"/>'
+       +'<circle cx="-5.4" cy="-61" r="1.9" fill="'+H+'"/><circle cx="5.4" cy="-61" r="1.9" fill="'+H+'"/><circle cx="-4.9" cy="-61.6" r=".6" fill="#fff"/><circle cx="5.9" cy="-61.6" r=".6" fill="#fff"/>'
+       +'<path d="M-10 -45q10 5.5 20 0" fill="none" stroke="#0B2A5B" stroke-width="3.4" stroke-linecap="round"/><circle cx="0" cy="-40.5" r="2.4" fill="#FFCB05"/>';
     }else{
       g+='<rect x="-22" y="112" width="19" height="102" rx="6" fill="#F6F1E4"/><rect x="3" y="112" width="19" height="102" rx="6" fill="#F6F1E4"/><ellipse cx="-14" cy="216" rx="13" ry="6.5" fill="#2B1B17"/><ellipse cx="14" cy="216" rx="13" ry="6.5" fill="#2B1B17"/><path d="M-33 126V47C-33 32 -20 25 -8 22H8C20 25 33 32 33 47V126Q0 134 -33 126Z" fill="#F47A0C"/><path d="M0 26V128" stroke="#C85F06" stroke-width="2"/><circle cx="0" cy="44" r="1.8" fill="#FFE2C2"/><circle cx="0" cy="58" r="1.8" fill="#FFE2C2"/><path d="M-9 22q9 7 18 0v5q-9 6 -18 0Z" fill="#FF9A3D"/><rect x="-5.5" y="11" width="11" height="13" rx="4" fill="#A56B42"/>'
        +face('#B67A4E',13.8,16)
@@ -639,7 +649,7 @@ function scene(th,mode){
     if(o.k==='window'){inner+='<path d="M'+(x+62)+' '+y+'v30" stroke="'+C.frame+'" stroke-width="2"/><path d="M'+(x+42)+' '+(y+50)+'a20 20 0 0 1 40 0z" fill="#F47A0C"/>'+(dusk?'<circle cx="'+(x+62)+'" cy="'+(y+54)+'" r="46" fill="'+U('lit')+'"/>':'')+'<rect x="'+(x+w-78)+'" y="'+(y+h-42)+'" width="34" height="42" rx="5" fill="'+C.frame+'"/><path d="M'+(x+w-61)+' '+(y+h-42)+'c-20-22-24-42-10-56M'+(x+w-61)+' '+(y+h-42)+'c16-24 24-40 12-60M'+(x+w-61)+' '+(y+h-42)+'v-54" fill="none" stroke="'+C.leaf[1]+'" stroke-width="6" stroke-linecap="round"/>'+fig('mother',x+150,y+66,.68)+fig('child',x+112,y+99,.52)+'<path d="M'+(x+131)+' '+(y+102)+'Q'+(x+132)+' '+(y+114)+' '+(x+126)+' '+(y+120)+'" fill="none" stroke="#2E9E36" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="'+(x+124)+'" cy="'+(y+123)+'" rx="4.2" ry="3.3" fill="#C68A5E"/>';}
     if(o.k==='balcony'){inner+=fig('father',x+184,y+23.5,.66);}
     if(o.k==='ventilator'){inner+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#000" opacity="'+(dusk?.12:.38)+'"/>';for(var i=0;i<4;i++){var ly=y+5+i*12.4;inner+='<path d="M'+(x+5)+' '+(ly+7)+'L'+(x+9)+' '+ly+'H'+(x+w-5)+'L'+(x+w-9)+' '+(ly+7)+'Z" fill="'+(dusk?'#FFF6D6':'#E6F0F8')+'" opacity=".92"/><rect x="'+(x+5)+'" y="'+(ly+7)+'" width="'+(w-14)+'" height="2.5" fill="#000" opacity=".25"/>';}}
-    if(o.k==='door'){inner+='<rect x="'+x+'" y="'+(y+h-40)+'" width="'+w+'" height="40" fill="#000" opacity=".12"/><path d="M'+(x+18)+' '+(y+h)+'l22-26h50l22 26z" fill="#F47A0C" opacity=".8"/>';}
+    if(o.k==='door'){inner+='<rect x="'+x+'" y="'+(y+h-40)+'" width="'+w+'" height="40" fill="#000" opacity=".12"/><path d="M'+(x+18)+' '+(y+h)+'l22-26h50l22 26z" fill="#F47A0C" opacity=".8"/>'+fig('dog',x+62,y+h-17,.84);}
     if(o.k==='balcony'||o.k==='window')inner+=drapes(o);
     inner+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="16" fill="#000" opacity=".2"/><rect x="'+x+'" y="'+y+'" width="9" height="'+h+'" fill="#000" opacity=".1"/>';
     var mull=(o.k==='balcony'||o.k==='window')?'<line x1="'+(x+w/2)+'" y1="'+y+'" x2="'+(x+w/2)+'" y2="'+(y+h)+'" stroke="'+C.frame+'" stroke-width="5"/>':'';
